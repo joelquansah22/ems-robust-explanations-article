@@ -1,0 +1,24 @@
+quantity,value,source,description
+raw_records_total,1336463,"NYC Open Data 76xm-jjuj, Brooklyn, 2023-2025 (raw download)",records in the download (9 non-overlapping exports)
+raw_records_2023,441703,"NYC Open Data 76xm-jjuj, Brooklyn, 2023-2025 (raw download)",records in 2023
+raw_records_2024,447693,"NYC Open Data 76xm-jjuj, Brooklyn, 2023-2025 (raw download)",records in 2024
+raw_records_2025,447067,"NYC Open Data 76xm-jjuj, Brooklyn, 2023-2025 (raw download)",records in 2025
+raw_duplicate_rows,0,"NYC Open Data 76xm-jjuj, Brooklyn, 2023-2025 (raw download)",rows identical in every column
+removed_dispatch_area,1360,"NYC Open Data 76xm-jjuj, Brooklyn, 2023-2025 (raw download)",dispatch area not K1-K7
+removed_missing_zip,8000,"NYC Open Data 76xm-jjuj, Brooklyn, 2023-2025 (raw download)",no ZIP code
+removed_fringe_zip_calls,232,"NYC Open Data 76xm-jjuj, Brooklyn, 2023-2025 (raw download)",calls in ZIPs with fewer than 100 calls in a year
+fringe_zip_count,7,"NYC Open Data 76xm-jjuj, Brooklyn, 2023-2025 (raw download)",ZIPs removed
+fringe_zip_10004,10004,"NYC Open Data 76xm-jjuj, Brooklyn, 2023-2025 (raw download)","removed ZIP; calls per year [0, 1, 0]"
+fringe_zip_11241,11241,"NYC Open Data 76xm-jjuj, Brooklyn, 2023-2025 (raw download)","removed ZIP; calls per year [19, 13, 10]"
+fringe_zip_11242,11242,"NYC Open Data 76xm-jjuj, Brooklyn, 2023-2025 (raw download)","removed ZIP; calls per year [22, 27, 27]"
+fringe_zip_11251,11251,"NYC Open Data 76xm-jjuj, Brooklyn, 2023-2025 (raw download)","removed ZIP; calls per year [25, 20, 23]"
+fringe_zip_11385,11385,"NYC Open Data 76xm-jjuj, Brooklyn, 2023-2025 (raw download)","removed ZIP; calls per year [16, 7, 19]"
+fringe_zip_11416,11416,"NYC Open Data 76xm-jjuj, Brooklyn, 2023-2025 (raw download)","removed ZIP; calls per year [0, 1, 1]"
+fringe_zip_11421,11421,"NYC Open Data 76xm-jjuj, Brooklyn, 2023-2025 (raw download)","removed ZIP; calls per year [0, 1, 0]"
+clean_records_total,1326871,"NYC Open Data 76xm-jjuj, Brooklyn, 2023-2025 (raw download)",after the three cleaning steps
+clean_zip_count,38,"NYC Open Data 76xm-jjuj, Brooklyn, 2023-2025 (raw download)",ZIP code areas after cleaning
+clean_records_2023,438560,"NYC Open Data 76xm-jjuj, Brooklyn, 2023-2025 (raw download)",clean records in 2023
+clean_records_2024,444439,"NYC Open Data 76xm-jjuj, Brooklyn, 2023-2025 (raw download)",clean records in 2024
+clean_records_2025,443872,"NYC Open Data 76xm-jjuj, Brooklyn, 2023-2025 (raw download)",clean records in 2025
+calibration_month_calls,37982,brooklyn_2023_2025_clean_calls.csv,clean calls in the calibration month 2024-10 (scored calls; warm-up excluded)
+base_zone_pairs,1444,brooklyn_zip_centroids.csv,38 bases x 38 demand zones

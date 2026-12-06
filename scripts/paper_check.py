@@ -115,23 +115,45 @@ def front_matter() -> int:
 # ---- number tracing ---------------------------------------------------------------------------
 SOURCE_GLOBS = ["outputs/**/*.csv", "outputs/**/*.md", "outputs/**/*.json", "outputs/**/*.txt",
                 "outputs/**/*.log", "data/processed/*.csv", "config.yaml"]
+# Numbers in the text that are not results and so have no source file: each with its reason.
+NOT_RESULTS = {"911": "US emergency number, in the description of Rautenstrauss and Schiffer's data (Section 2)"}
 NUM = re.compile(r"(?<![\w.])-?\d{1,3}(?:,\d{3})+(?:\.\d+)?|(?<![\w.])-?\d+(?:\.\d+)?")
 
 
+def published_files() -> set[Path] | None:
+    """Files that the public repository holds or would hold: tracked, or untracked but not ignored by
+    git. None outside a git checkout, in which case every file counts."""
+    import subprocess
+    try:
+        out = subprocess.run(["git", "ls-files", "--cached", "--others", "--exclude-standard"], cwd=ROOT,
+                             capture_output=True, text=True, check=True).stdout
+    except (OSError, subprocess.CalledProcessError):
+        return None
+    return {(ROOT / line).resolve() for line in out.splitlines() if line.strip()}
+
+
 def source_values() -> dict[tuple[int, float], set[str]]:
-    """Every number in outputs/ (checkpoints excluded), data/processed/ and config.yaml, indexed by
-    (decimals, rounded value) for 0-6 decimals, as fractions and as percentages."""
+    """Every number in the published files of outputs/ (checkpoints excluded), data/processed/ and
+    config.yaml, indexed by (decimals, rounded value) for 0-6 decimals, as fractions and as percentages.
+    Files ignored by git (for example private working notes) are not sources: a number must trace to a
+    file that a reader of the public repository can open."""
     index: dict[tuple[int, float], set[str]] = {}
+    public = published_files()
     for pattern in SOURCE_GLOBS:
         for f in ROOT.glob(pattern):
             if "checkpoints" in f.parts or f.stat().st_size > 20_000_000:
                 continue
+            if public is not None and f.resolve() not in public:
+                continue
             rel = f.relative_to(ROOT).as_posix()
             text = f.read_text(encoding="utf-8", errors="ignore")
-            for tok in re.findall(r"-?\d[\d,]*\.?\d*(?:[eE]-?\d+)?", text):
+            # Two readings, both indexed: thousands-grouped ("1,326,871") and plain numbers. Reading
+            # them separately keeps CSV fields apart ("calls_2023,438560" gives 2023 and 438560).
+            grouped = re.findall(r"(?<![\d.])-?\d{1,3}(?:,\d{3})+(?:\.\d+)?(?![\d])", text)
+            plain = re.findall(r"-?\d+(?:\.\d+)?(?:[eE]-?\d+)?", text)
+            for tok in grouped + plain:
                 try:
-                    v = float(tok.replace(",", "")) if re.fullmatch(r"-?\d{1,3}(,\d{3})+(\.\d+)?", tok) \
-                        else float(tok.split(",")[0])
+                    v = float(tok.replace(",", ""))
                 except ValueError:
                     continue
                 for scale in (1.0, 100.0):
@@ -168,6 +190,8 @@ def trace(files: list[Path]) -> int:
         for tok, ctx in prose_numbers(f):
             x = float(tok.replace(",", ""))
             if re.fullmatch(r"20(1\d|2\d)|19\d\d", tok):        # years
+                continue
+            if tok in NOT_RESULTS:
                 continue
             d = len(tok.split(".")[1]) if "." in tok else 0
             if (d, round(x, d)) in index or (d, round(-x, d)) in index:

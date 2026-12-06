@@ -25,7 +25,7 @@ Every input except the cleaned call records is in the repository. The cleaned ca
 
     https://data.cityofnewyork.us/resource/76xm-jjuj.csv?$where=borough='BROOKLYN' AND incident_datetime between '2023-01-01T00:00:00' and '2025-12-31T23:59:59'&$limit=2000000
 
-The download used for the paper held 1,336,463 records: 441,703 for 2023, 447,693 for 2024 and 447,067 for 2025. Clean it in three steps:
+Save the export files, named `76xm-jjuj*.csv`, in `data/raw/`; git ignores that folder. The download for the paper came as several exports; `scripts/log_derived_values.py` skips any export whose date range lies inside another's. The download used for the paper held 1,336,463 records: 441,703 for 2023, 447,693 for 2024 and 447,067 for 2025. Clean it in three steps:
 
 1. Keep calls whose `incident_dispatch_area` is K1 to K7 (removes 1,360).
 2. Drop calls with no `zipcode` (removes 8,000).
@@ -83,6 +83,7 @@ Run the stages in this order. Results go to `outputs/` and derived inputs to `da
 | 11 | `python scripts/stage7_holdout.py` | 2025 hold-out test |
 | 12 | `python scripts/stage7_size_control.py` | Size-matched control and validity–size curve |
 | 13 | `python scripts/data_checks.py` | Poisson check, call counts, 2025 change range, OSRM checks |
+| 14 | `python scripts/log_derived_values.py` | Values quoted in the paper that no stage writes elsewhere: raw record counts, cleaning removals, fringe ZIPs, calibration-month calls, base–zone pairs (`outputs/paper/log_derived_values.csv`). Needs the raw exports in `data/raw/` |
 
 The individual Stage 6 steps run by the shell scripts are `stage6_projection.py`, `stage6_projection_resume.py`, `stage6_mean_demand.py`, `stage6_scenarios.py --period <period>`, `stage6_robust.py --period <period>` and `stage6_report.py`.
 

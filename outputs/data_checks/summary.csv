@@ -1,0 +1,34 @@
+check,value,note
+clean_duplicate_rows,0,
+clean_dispatch_areas,K1;K2;K3;K4;K5;K6;K7,
+clean_missing_zip,0,
+clean_min_calls_zip_year,3145,threshold 100
+life_threat_equals_final_severity_1_to_3,True,
+osrm_median_speed_kmh,38.24093496528285,"off-diagonal pairs, distance / time"
+within_zip_min_computed_min,1.0675657929408295,half side of land-area square / median speed
+within_zip_min_computed_max,3.4307373663879868,
+within_zip_max_abs_diff_vs_matrix_diagonal,0.004766292533627592,against brooklyn_osrm_travel_min.csv diagonal
+calls_2023,438560,
+calls_2024,444439,
+calls_2025,443872,
+life_threat_share_2023_24,0.40128244765849114,final severity 1-3
+travel_time_missing_share_all,0.04041915152264237,2023-2025
+osrm_snap_m_max,501.2451544,11239
+osrm_snap_m_median,22.306129755,38 internal points
+osrm_snap_m_11239,501.2451544,
+isolation_11239_nearest_other_base_osrm_min,6.45,"OSRM, other base to 11239"
+isolation_11239_nearest_other_base_calibrated_weekday_peak_min,16.26003121110385,a + b_t x OSRM + dispatch delay
+n_calls_total,1326871,rows in the clean call file
+n_zips,38,
+poisson_cells,1824,"ZIP x day type x hour, 2023-2024"
+poisson_rates_table_match,True,cell calls and hours equal rates_train_2023_2024.csv
+poisson_var_over_mean_median,1.0461707220576835,
+poisson_var_over_mean_q25,0.9917834346920888,
+poisson_var_over_mean_q75,1.1012039924980492,
+change_2025_min_pct,-7.838827838827845,11249
+change_2025_max_pct,12.532442618881046,11201
+change_2025_max_abs_diff_vs_summary,0.00048370538378517125,recomputed against summary file
+zip_total_corr_2023_24_vs_2025,0.9948676796116483,Pearson over 38 ZIPs
+validity_change_n,13,base x period with any valid single-scenario explanation
+validity_change_pearson_r,0.5133968994851877,p = 0.073 (descriptive only)
+validity_change_spearman_rho,0.5658618509120769,p = 0.044 (descriptive only)

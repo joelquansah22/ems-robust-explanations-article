@@ -1,0 +1,38 @@
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{threeparttable}
+\caption{Marginal bases and their counterfactual explanations at mean demand (main setting: utilisation 0.75, threshold 15 minutes, life-threatening demand weight; fleets 105 and 94).}
+\label{tab:marginal}
+\begin{tabular}{lrrlrrrl}
+\toprule
+Base & $\bar x_i$ & Loss & Best & \multicolumn{2}{c}{Change (\%)} & Norm & Valid \\\cmidrule(lr){5-6}
+ & & ($\times 10^{4}$) & direction & Demand & LT share & & directions \\
+\midrule
+\multicolumn{8}{l}{\emph{Weekday peak}} \\
+11238 & 0 & 4.40 & Joint & +77 & +23 & 1.531 & Joint \\
+11207 & 8 & 5.08 & Demand & +41 & +0 & 0.406 & Demand, Joint \\
+11216 & 1 & 5.89 & Demand & +50 & +0 & 0.500 & Demand, Joint \\
+11208 & 0 & 6.02 & Demand & +100 & +0 & 1.000$^\dagger$ & Demand, Joint \\
+11218 & 5 & 7.71 & none & -- & -- & -- & -- \\
+11225 & 0 & 8.47 & none & -- & -- & -- & -- \\
+11211 & 0 & 8.90 & none & -- & -- & -- & -- \\
+11201 & 0 & 10.37 & Demand & +84 & +0 & 0.844 & Demand, Joint \\
+\addlinespace
+\multicolumn{8}{l}{\emph{Weekend peak}} \\
+11228 & 0 & 3.49 & Joint & +84 & +25 & 1.688 & Joint \\
+11211 & 0 & 3.79 & none & -- & -- & -- & -- \\
+11218 & 0 & 4.48 & none & -- & -- & -- & -- \\
+11209 & 0 & 6.25 & Demand & +77 & +0 & 0.766 & Demand, Joint \\
+11208 & 0 & 7.60 & Joint & +78 & +23 & 1.562 & Joint \\
+11216 & 0 & 8.69 & none & -- & -- & -- & -- \\
+11220 & 0 & 9.43 & none & -- & -- & -- & -- \\
+11217 & 0 & 9.53 & Joint & +89 & +27 & 1.781 & Joint \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item Bases in order of loss $L_i$, the smallest first. Change: change in the base ZIP's call rate (Demand) and life-threatening share (LT share), in per cent of their values. none: no explanation within the bounds. $^\dagger$Valid only at the far end of the demand bound. No base is tied at mean demand.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

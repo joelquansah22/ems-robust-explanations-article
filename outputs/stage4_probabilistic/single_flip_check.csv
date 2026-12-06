@@ -1,0 +1,9 @@
+zipcode,direction,pattern,flips,bisection_step
+11218,rate_per_hour,000000001,1,0.9609375
+11218,lt_share,000000000,0,
+11218,travel_factor_local,001111111,1,0.2265625
+11218,joint,001111111,1,0.140625
+11221,rate_per_hour,000111111,1,0.3203125
+11221,lt_share,000000000,0,
+11221,travel_factor_local,001111111,1,0.15625
+11221,joint,011111111,1,0.125

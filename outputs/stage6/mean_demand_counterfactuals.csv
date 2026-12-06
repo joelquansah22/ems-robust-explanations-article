@@ -1,0 +1,113 @@
+period,setting,zipcode,x_star,loss,best_direction,support,delta_rate_per_hour,delta_lt_share,norm,valid_directions,at_bound,at_floor,solves,runtime_s,time_limit_hits,tied
+weekday_peak,main,11238,0,0.00043978917659615036,joint,"{rate_per_hour, lt_share}",0.765625,0.2296875,1.53125,joint,False,False,16,44.56275690020993,0,False
+weekday_peak,main,11207,8,0.0005077339798340574,rate_per_hour,{rate_per_hour},0.40625,0.0,0.40625,"rate_per_hour, joint",False,False,24,84.69795809988864,0,False
+weekday_peak,main,11216,1,0.000588551450896091,rate_per_hour,{rate_per_hour},0.5,0.0,0.5,"rate_per_hour, joint",False,False,25,123.27713759988546,0,False
+weekday_peak,main,11208,0,0.0006023440578921679,rate_per_hour,{rate_per_hour},1.0,0.0,1.0,"rate_per_hour, joint",True,False,27,72.64645890006796,0,False
+weekday_peak,main,11218,5,0.0007714409330681349,,none within bounds,,,,,False,False,6,5.2066291000228375,0,False
+weekday_peak,main,11225,0,0.0008466746481303744,,none within bounds,,,,,False,False,6,18.93897769995965,0,False
+weekday_peak,main,11211,0,0.0008903143158995874,,none within bounds,,,,,False,False,6,7.246334000257775,0,False
+weekday_peak,main,11201,0,0.0010365522225832535,rate_per_hour,{rate_per_hour},0.84375,0.0,0.84375,"rate_per_hour, joint",False,False,25,87.16552509996109,0,False
+weekday_peak,rho0.65,11238,0,4.7249560587658834e-05,,none within bounds,,,,,False,False,6,3.146974300267175,0,False
+weekday_peak,rho0.65,11207,7,6.862346016589527e-05,rate_per_hour,{rate_per_hour},0.28125,0.0,0.28125,"rate_per_hour, joint",False,False,26,14.215678100008518,0,False
+weekday_peak,rho0.65,11216,1,8.81869031488236e-05,joint,"{rate_per_hour, lt_share}",0.625,0.1875,1.25,joint,False,False,17,10.363929399987683,0,False
+weekday_peak,rho0.65,11208,0,2.0546742231175585e-05,zero change,{},0.0,0.0,0.0,,False,False,0,0.0,0,False
+weekday_peak,rho0.65,11218,0,6.840864652701839e-05,,none within bounds,,,,,False,False,6,4.377425100188702,0,False
+weekday_peak,rho0.65,11225,0,3.9394680232618384e-05,rate_per_hour,{rate_per_hour},0.5625,0.0,0.5625,"rate_per_hour, joint",False,False,30,20.626869299914688,0,False
+weekday_peak,rho0.65,11211,0,3.0987046368835536e-05,joint,"{rate_per_hour, lt_share}",0.84375,0.253125,1.6875,joint,False,False,18,14.24608499999158,0,False
+weekday_peak,rho0.65,11201,0,0.00018100305250356996,,none within bounds,,,,,False,False,6,3.0341180998366326,0,False
+weekday_peak,rho0.85,11238,0,0.0023481966808951427,,none within bounds,,,,,False,False,6,3.2848124001175165,0,False
+weekday_peak,rho0.85,11207,7,0.0008398756010663533,rate_per_hour,{rate_per_hour},0.40625,0.0,0.40625,"rate_per_hour, joint",False,False,20,10.36758379987441,0,False
+weekday_peak,rho0.85,11216,1,0.0007134473561798416,rate_per_hour,{rate_per_hour},0.1875,0.0,0.1875,"rate_per_hour, lt_share, joint",False,False,30,11.347991599934176,0,False
+weekday_peak,rho0.85,11208,0,0.00583304958012576,joint,"{rate_per_hour, lt_share}",0.6875,0.20625,1.375,joint,False,False,15,8.265698199858889,0,False
+weekday_peak,rho0.85,11218,5,8.212208388869158e-05,rate_per_hour,{rate_per_hour},0.03125,0.0,0.03125,"rate_per_hour, lt_share, joint",False,False,32,14.687073799781501,0,False
+weekday_peak,rho0.85,11225,0,0.004593932386384836,,none within bounds,,,,,False,False,6,3.7875422001816332,0,False
+weekday_peak,rho0.85,11211,0,0.007185289416934637,,none within bounds,,,,,False,False,6,3.0645094998180866,0,False
+weekday_peak,rho0.85,11201,0,0.0017942103161523448,rate_per_hour,{rate_per_hour},0.375,0.0,0.375,"rate_per_hour, joint",False,False,22,12.150585600174963,0,False
+weekday_peak,thr12,11238,0,0.0010960825645689454,rate_per_hour,{rate_per_hour},0.890625,0.0,0.890625,"rate_per_hour, joint",False,False,24,20.512453499948606,0,False
+weekday_peak,thr12,11207,9,0.0010265565918849973,rate_per_hour,{rate_per_hour},0.3125,0.0,0.3125,"rate_per_hour, joint",False,False,21,10.7140858003404,0,False
+weekday_peak,thr12,11216,2,0.001372823481183616,rate_per_hour,{rate_per_hour},0.484375,0.0,0.484375,"rate_per_hour, joint",False,False,26,16.67669289978221,0,False
+weekday_peak,thr12,11208,0,0.0011878950170682856,rate_per_hour,{rate_per_hour},0.53125,0.0,0.53125,"rate_per_hour, joint",False,False,22,14.042912900215015,0,False
+weekday_peak,thr12,11218,5,0.0003965939727414991,,none within bounds,,,,,False,False,6,4.836034499807283,0,False
+weekday_peak,thr12,11225,0,0.0014542290250325607,joint,"{rate_per_hour, lt_share}",0.796875,0.23906249999999998,1.59375,joint,False,False,16,18.23614969989285,0,False
+weekday_peak,thr12,11211,0,0.002613052379469849,joint,"{rate_per_hour, lt_share}",1.0,0.3,2.0,joint,True,False,18,12.90940299979411,0,False
+weekday_peak,thr12,11201,0,0.00134658880202565,rate_per_hour,{rate_per_hour},0.234375,0.0,0.234375,"rate_per_hour, lt_share, joint",False,False,34,30.393516700016335,0,False
+weekday_peak,thr20,11238,0,0.00027049771850329307,,none within bounds,,,,,False,False,6,4.04818130005151,0,False
+weekday_peak,thr20,11207,5,2.181991183292098e-05,zero change,{},0.0,0.0,0.0,,False,False,0,0.0,0,False
+weekday_peak,thr20,11216,0,0.00014684130523434646,,none within bounds,,,,,False,False,6,4.0001966001000255,0,False
+weekday_peak,thr20,11208,0,0.00048071230706270285,,none within bounds,,,,,False,False,6,2.834202599944547,0,False
+weekday_peak,thr20,11218,0,5.9185677347528554e-05,,none within bounds,,,,,False,False,6,3.7077609000261873,0,False
+weekday_peak,thr20,11225,0,0.000495332186524422,,none within bounds,,,,,False,False,6,2.9460314998868853,0,False
+weekday_peak,thr20,11211,0,0.0004166302965096236,,none within bounds,,,,,False,False,6,3.767414800124243,0,False
+weekday_peak,thr20,11201,0,0.00026229905733288206,,none within bounds,,,,,False,False,6,3.4644027000758797,0,False
+weekday_peak,allcalls,11238,0,0.0009370373236805563,,none within bounds,,,,,False,False,6,6.539310999913141,0,False
+weekday_peak,allcalls,11207,8,0.0012143434615836668,rate_per_hour,{rate_per_hour},0.265625,0.0,0.265625,"rate_per_hour, joint",False,False,20,18.30638870014809,0,False
+weekday_peak,allcalls,11216,1,0.0012952108627644066,rate_per_hour,{rate_per_hour},0.640625,0.0,0.640625,"rate_per_hour, joint",False,False,24,24.558235600125045,0,False
+weekday_peak,allcalls,11208,0,0.0017665379279918625,,none within bounds,,,,,False,False,6,6.620366599643603,0,False
+weekday_peak,allcalls,11218,4,0.0003362010109384528,,none within bounds,,,,,False,False,6,7.35957229998894,0,False
+weekday_peak,allcalls,11225,0,0.0019832384421505367,,none within bounds,,,,,False,False,6,11.783435499994084,0,False
+weekday_peak,allcalls,11211,0,0.0017488762753998799,,none within bounds,,,,,False,False,6,8.833664400037378,0,False
+weekday_peak,allcalls,11201,0,0.0018399212838176027,rate_per_hour,{rate_per_hour},0.6875,0.0,0.6875,"rate_per_hour, joint",False,False,26,20.297146399971098,0,False
+weekday_shoulder,main,11204,0,0.0002466168287824644,,none within bounds,,,,,False,False,6,5.965507999993861,0,False
+weekday_shoulder,main,11249,2,0.0002787738722247468,,none within bounds,,,,,False,False,6,3.8119207995478064,0,False
+weekday_shoulder,main,11207,8,0.00028587629663689995,rate_per_hour,{rate_per_hour},0.234375,0.0,0.234375,"rate_per_hour, joint",False,False,24,16.699512399965897,0,False
+weekday_shoulder,main,11221,1,0.0002993726551316911,,none within bounds,,,,,False,False,6,5.87586920009926,0,False
+weekday_shoulder,main,11217,0,0.0003589574557842923,rate_per_hour,{rate_per_hour},0.515625,0.0,0.515625,"rate_per_hour, joint",False,False,22,16.79776840028353,0,False
+weekday_shoulder,main,11216,0,0.0003664777568594957,rate_per_hour,{rate_per_hour},0.5,0.0,0.5,"rate_per_hour, joint",False,False,27,28.952204799745232,0,False
+weekday_shoulder,main,11208,0,0.0003862303755468588,rate_per_hour,{rate_per_hour},0.765625,0.0,0.765625,"rate_per_hour, joint",False,False,21,15.855319099966437,0,False
+weekday_shoulder,main,11211,0,0.0004240639793522405,,none within bounds,,,,,False,False,6,5.749463100219145,0,False
+weekend_night,main,11221,2,0.00014886750766862633,,none within bounds,,,,,False,False,6,5.258454899769276,0,False
+weekend_night,main,11207,8,0.00015033426961252871,,none within bounds,,,,,False,False,6,3.6663061000872403,0,False
+weekend_night,main,11249,0,0.000185390579567013,,none within bounds,,,,,False,False,6,4.682195900240913,0,False
+weekend_night,main,11228,0,0.00030691408339578174,,none within bounds,,,,,False,False,6,5.361895800102502,0,False
+weekend_night,main,11220,0,0.0003561608551923001,,none within bounds,,,,,False,False,6,4.926919600227848,0,False
+weekend_night,main,11216,0,0.00035652113646378325,,none within bounds,,,,,False,False,6,4.751547800144181,0,False
+weekend_night,main,11209,0,0.00036737349509685657,,none within bounds,,,,,False,False,6,6.302135600242764,0,False
+weekend_night,main,11217,0,0.0003851182984675461,,none within bounds,,,,,False,False,6,5.6601546998135746,0,False
+weekend_peak,main,11228,0,0.00034923602843761614,joint,"{rate_per_hour, lt_share}",0.84375,0.253125,1.6875,joint,False,False,17,5.635014399886131,0,False
+weekend_peak,main,11211,0,0.0003790725342334156,,none within bounds,,,,,False,False,6,3.2668648997787386,0,False
+weekend_peak,main,11218,0,0.000447894933493842,,none within bounds,,,,,False,False,6,2.143432700075209,0,False
+weekend_peak,main,11209,0,0.0006246017004940541,rate_per_hour,{rate_per_hour},0.765625,0.0,0.765625,"rate_per_hour, joint",False,False,27,12.604858699953184,0,False
+weekend_peak,main,11208,0,0.0007596064584021178,joint,"{rate_per_hour, lt_share}",0.78125,0.234375,1.5625,joint,False,False,15,6.124938500113785,0,False
+weekend_peak,main,11216,0,0.0008688188546734921,,none within bounds,,,,,False,False,6,2.7824891002383083,0,False
+weekend_peak,main,11220,0,0.0009430333664610657,,none within bounds,,,,,False,False,6,3.3688876000232995,0,False
+weekend_peak,main,11217,0,0.0009533164818833484,joint,"{rate_per_hour, lt_share}",0.890625,0.26718749999999997,1.78125,joint,False,False,15,4.956977599998936,0,False
+weekend_peak,rho0.65,11228,0,1.791205097134707e-05,zero change,{},0.0,0.0,0.0,,False,False,0,0.0,0,False
+weekend_peak,rho0.65,11211,0,1.4791042072914706e-05,zero change,{},0.0,0.0,0.0,,False,False,0,0.0,0,False
+weekend_peak,rho0.65,11218,0,9.956032502245193e-05,,none within bounds,,,,,False,False,6,4.536406599916518,0,False
+weekend_peak,rho0.65,11209,0,4.5564700002387326e-05,rate_per_hour,{rate_per_hour},0.390625,0.0,0.390625,"rate_per_hour, lt_share, joint",False,False,40,36.19522699993104,0,False
+weekend_peak,rho0.65,11208,0,5.748976218455937e-05,rate_per_hour,{rate_per_hour},0.15625,0.0,0.15625,"rate_per_hour, lt_share, joint",False,False,36,22.337554400088266,0,False
+weekend_peak,rho0.65,11216,0,0.00012193805644145073,,none within bounds,,,,,False,False,6,4.011826399946585,0,False
+weekend_peak,rho0.65,11220,0,0.0001535031145998289,,none within bounds,,,,,False,False,6,3.361051799962297,0,False
+weekend_peak,rho0.65,11217,0,9.322050004811899e-05,,none within bounds,,,,,False,False,6,3.2844120000954717,0,False
+weekend_peak,rho0.85,11228,0,0.00298625789676521,,none within bounds,,,,,False,False,6,1.204557599965483,0,False
+weekend_peak,rho0.85,11211,0,0.00519500672384865,,none within bounds,,,,,False,False,6,1.4786453999113292,0,False
+weekend_peak,rho0.85,11218,1,0.00111403432408963,,none within bounds,,,,,False,False,6,1.1424721002113074,0,False
+weekend_peak,rho0.85,11209,0,0.005197682943901327,,none within bounds,,,,,False,False,6,1.312713900115341,0,False
+weekend_peak,rho0.85,11208,0,0.005037537180847096,,none within bounds,,,,,False,False,6,0.9912205000873655,0,False
+weekend_peak,rho0.85,11216,0,0.0036037056989712823,,none within bounds,,,,,False,False,6,1.8775953999720514,0,False
+weekend_peak,rho0.85,11220,0,0.004008980782980842,,none within bounds,,,,,False,False,6,1.7310249998699874,0,False
+weekend_peak,rho0.85,11217,0,0.004000845359204419,joint,"{rate_per_hour, lt_share}",0.78125,0.234375,1.5625,joint,False,False,15,4.5587995001114905,0,False
+weekend_peak,thr12,11228,0,0.001622979887230258,,none within bounds,,,,,False,False,6,2.3498237999156117,0,False
+weekend_peak,thr12,11211,0,0.001736546808501771,joint,"{rate_per_hour, lt_share}",0.8125,0.24375,1.625,joint,False,False,16,5.961793599883094,0,False
+weekend_peak,thr12,11218,0,0.0006080817918494574,,none within bounds,,,,,False,False,6,1.9850487997755408,0,False
+weekend_peak,thr12,11209,0,0.001981317070633537,rate_per_hour,{rate_per_hour},0.65625,0.0,0.65625,"rate_per_hour, joint",False,False,22,8.805353299947456,0,False
+weekend_peak,thr12,11208,0,0.001359259422805792,rate_per_hour,{rate_per_hour},0.53125,0.0,0.53125,"rate_per_hour, joint",False,False,20,7.641144199995324,0,False
+weekend_peak,thr12,11216,0,0.0011051873042084992,rate_per_hour,{rate_per_hour},0.34375,0.0,0.34375,"rate_per_hour, joint",False,False,20,6.908577899681404,0,False
+weekend_peak,thr12,11220,0,0.00157043783701738,joint,"{rate_per_hour, lt_share}",0.765625,0.2296875,1.53125,joint,False,False,16,6.20749059971422,0,False
+weekend_peak,thr12,11217,0,0.000892800575112318,rate_per_hour,{rate_per_hour},0.28125,0.0,0.28125,"rate_per_hour, joint",False,False,23,6.047740299720317,0,False
+weekend_peak,thr20,11228,0,-1.742592949938171e-07,zero change,{},0.0,0.0,0.0,,False,False,0,0.0,0,False
+weekend_peak,thr20,11211,0,0.00024325171283479108,,none within bounds,,,,,False,False,6,4.365948899881914,0,False
+weekend_peak,thr20,11218,0,0.0002447239862419792,,none within bounds,,,,,False,False,6,2.6551761999726295,0,False
+weekend_peak,thr20,11209,0,5.94178931407896e-05,,none within bounds,,,,,False,False,6,3.5209832000546157,0,False
+weekend_peak,thr20,11208,0,0.0003841636025718742,,none within bounds,,,,,False,False,6,3.094705300172791,0,False
+weekend_peak,thr20,11216,0,0.00046180380587301784,,none within bounds,,,,,False,False,6,4.927189900306985,0,False
+weekend_peak,thr20,11220,0,0.00032214865358071165,,none within bounds,,,,,False,False,6,3.7388821996282786,0,False
+weekend_peak,thr20,11217,0,0.0003904801438103789,,none within bounds,,,,,False,False,6,3.87939010001719,0,False
+weekend_peak,allcalls,11228,0,0.001875069717911515,,none within bounds,,,,,False,False,6,1.6448251002002507,0,False
+weekend_peak,allcalls,11211,0,0.0008200115345360359,,none within bounds,,,,,False,False,6,1.2888114000670612,0,False
+weekend_peak,allcalls,11218,0,0.00122840494314147,,none within bounds,,,,,False,False,6,1.4121014000847936,0,False
+weekend_peak,allcalls,11209,0,0.002613552241463424,,none within bounds,,,,,False,False,6,1.5298661002889276,0,False
+weekend_peak,allcalls,11208,0,0.0022286625433523,,none within bounds,,,,,False,False,6,0.7674491999205202,0,False
+weekend_peak,allcalls,11216,0,0.0016720360084647723,,none within bounds,,,,,False,False,6,2.3715524000581354,0,False
+weekend_peak,allcalls,11220,0,0.0028914268575377378,,none within bounds,,,,,False,False,6,2.0518636002670974,0,False
+weekend_peak,allcalls,11217,0,0.0020542502605422897,,none within bounds,,,,,False,False,6,2.813334299949929,0,False

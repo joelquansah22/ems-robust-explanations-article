@@ -1,0 +1,13 @@
+== Worker tuning: weekday_peak, rho 0.75, fleet 105, gap 1e-07, 20 scenario-demand solves from 2 scenarios ==
+   4 workers: 20 solves in   12.1 s -> 1.66 solves/s; median in-worker solve 1.06 s, max 1.78 s
+   6 workers: 20 solves in   10.1 s -> 1.97 solves/s; median in-worker solve 1.42 s, max 2.55 s
+   8 workers: 20 solves in   15.9 s -> 1.25 solves/s; median in-worker solve 3.75 s, max 9.19 s
+  12 workers: 20 solves in   12.5 s -> 1.60 solves/s; median in-worker solve 2.07 s, max 4.15 s
+  Best: 6 workers (1.97 solves/s)
+
+== Stage 5 projection: 8 bases x 30 scenarios, 6 workers at 1.97 solves/s ==
+  Per base and scenario: 2 zero-check + 2 tie-check + directions (Stage 4 average 16.9, worst 42); 1 baseline per scenario; validity transfer 4,800 solves at most
+  Expected 9,840 solves -> 83 min (2 jobs of under 60 min)
+  Worst    15,870 solves -> 134 min (3 jobs of under 60 min)
+  120-minute total limit: expected within, worst over
+  Stage 6 weekday_night scenario job: same solve count; its speed is not yet timed (fleet 75).

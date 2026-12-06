@@ -1,0 +1,28 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{threeparttable}
+\caption{Size-matched control: the lower-median single-scenario explanation of each base, scaled in its own direction to the norm of the robust counterfactual explanation (planner target; 30 and 20 training scenarios). With an even number of explanations it is the lower of the two middle ones, so its norm can sit below the median norm used for the 1.3 to 3.1 ratio in the text.}
+\label{tab:sizecontrol}
+\begin{tabular}{llrrrcrrcc}
+\toprule
+Base & Direction & \multicolumn{2}{c}{Norm} & Scaled demand & Within & \multicolumn{2}{c}{Valid share, training} & \multicolumn{2}{c}{Valid on 2025} \\\cmidrule(lr){3-4}\cmidrule(lr){7-8}\cmidrule(lr){9-10}
+ & & Single & Robust & change (\%) & bounds & Scaled & Robust & Scaled & Robust \\
+\midrule
+\multicolumn{10}{l}{\emph{Weekday peak}} \\
+11207 & Demand & 0.625 & 2.000 & +200 & no & 1.000 & 0.933 & yes & yes \\
+11216 & Demand & 0.469 & 1.500 & +150 & no & 0.967 & 0.967 & yes & yes \\
+11208 & Joint & 1.438 & 1.875 & +94 & yes & 0.933 & 0.933 & yes & yes \\
+11201 & Demand & 0.734 & 1.375 & +138 & no & 1.000 & 0.933 & yes & yes \\
+\addlinespace
+\multicolumn{10}{l}{\emph{Weekend peak}} \\
+11209 & Demand & 0.875 & 2.000 & +200 & no & 1.000 & 0.950 & yes & yes \\
+11208 & Joint & 1.281 & 2.000 & +100 & yes & 0.950 & 0.950 & yes & yes \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item For the two joint-direction bases (11208 in both periods) the scaled change lies on the same ray as the robust counterfactual explanation and, at the same norm, is the same change, so their agreement carries no evidence. The other four scaled changes exceed the +100 per cent demand bound.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

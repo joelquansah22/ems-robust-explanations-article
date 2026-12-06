@@ -1,0 +1,14 @@
+period,zipcode,single_share_valid_2025,change_2025_pct
+weekday_peak,11238,0.4,1.963
+weekday_peak,11207,0.3103448275862069,4.689
+weekday_peak,11216,0.7666666666666667,6.863
+weekday_peak,11208,0.5172413793103449,2.239
+weekday_peak,11218,0.0,-6.961
+weekday_peak,11211,0.0,-2.097
+weekday_peak,11201,0.4,12.532
+weekend_peak,11228,0.0,-0.906
+weekend_peak,11211,0.14285714285714285,-2.097
+weekend_peak,11209,0.631578947368421,2.422
+weekend_peak,11208,0.3684210526315789,2.239
+weekend_peak,11216,0.0,6.863
+weekend_peak,11217,0.125,0.144

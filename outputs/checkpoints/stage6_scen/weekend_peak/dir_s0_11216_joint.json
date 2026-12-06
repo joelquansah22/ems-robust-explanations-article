@@ -1,0 +1,11 @@
+{
+ "direction": "joint",
+ "valid": false,
+ "solves": 2,
+ "solve_times": [
+  0.32769820000976324,
+  0.4255069000646472
+ ],
+ "time_limit_hits": 0,
+ "runtime_s": 0.7694232000503689
+}

@@ -1,0 +1,27 @@
+%% Section 7. No new numbers: every figure appears in Section 6, Section 3 or outputs/ (stage2 calibration_table.csv
+%% for the 7-27 per cent tail; data_checks/summary.csv for the 2025 change range).
+\section{Discussion and implications}\label{sec:discussion}
+
+\subsection{What the instability means for a planner}\label{sec:discussion:planner}
+
+For a planner, the implication is direct: an explanation computed on one demand estimate is a statement about that estimate. At the allocation margin it fails on ordinary changes in demand more often than it holds. A planner comparing two years of allocations sees stability that the explanations behind them do not share (Section~\ref{sec:results:holdout}).
+
+The margins explain why. Forcing one more ambulance onto a marginal base costs at most 0.0041 per cent of the objective, so many allocations are almost equally good. The demand change that tips the optimum between them is of the same order as the change between years, which ranged from $-7.8$ to $+12.5$ per cent across ZIP code areas.
+
+\subsection{When a single explanation can be trusted}\label{sec:discussion:trust}
+
+Our evidence identifies no setting in which a single explanation can be trusted as computed. The share of single-scenario explanations that holds on 2025 demand never exceeds 0.77 for any base. Robust counterfactual explanations, by contrast, were valid on 2025 demand in six of six cases. Two warning signs make a single explanation less reliable still, and a planner can check both. The first is falling demand at the base: the explanation states a rise from a level that is no longer there, and the four base--period pairs with falling demand have shares valid on 2025 of 0, 0, 0 and 0.14. The second is an explainable share between 0.2 and 0.8. Whether any explanation exists then depends on the scenario, and five of the 16 marginal base--period pairs are in this position.
+
+A single explanation says more about the direction of change than about its size (Section~\ref{sec:results:stability}). At weekday peak most explanations ask for more demand alone, though by widely varying amounts; at weekend peak even the direction changes, with a median support instability of 0.55.
+
+\subsection{What a robust counterfactual explanation costs}\label{sec:discussion:cost}
+
+We turn these findings into a design rule: an explanation should carry a stated margin, and that margin has a measurable cost. A robust counterfactual explanation asks for a change 1.3 to 3.1 times the median single-scenario change. In return it held in 93 to 97 per cent of training scenarios and, for all six bases, on 2025 demand. The size-matched control qualifies this. Single-scenario explanations scaled to the same norm are about as valid, so the validity comes mainly from size. Scaling, however, takes most changes outside the feature bounds: 60 per cent at 1.5 times and 75 per cent at twice the computed size. What the scenario-based search adds is a change of the needed size inside the bounds. A planner should present it as a conservative threshold, and the single-scenario explanation as one possible threshold among many.
+
+For method designers, the measure of an explanation should be its validity across the uncertainty that the model already represents. Every stochastic model has a scenario set, so validity transfer and explainable share cost little to report. An explanation tool should also report first whether a period has any margin to explain: under the peak-hour fleet rule, weekday night and weekend shoulder are saturated.
+
+\subsection{Limitations}\label{sec:discussion:limitations}
+
+Several limitations qualify these results; we state each with its likely effect. The study covers Brooklyn only, where bases are close together and many allocations are nearly equally good; a region with fewer, more isolated bases would probably have larger margins and more stable explanations. The evidence comes from 16 marginal base--period pairs (12 distinct bases) in two periods, so it is a detailed case study, not a population estimate. The simulated 90th percentile of travel time is 7 to 27 per cent short of the observed one, so coverage is slightly overstated for the slowest calls.
+
+The model sets further bounds. The feature bounds of $+100$ per cent demand and $+30$ per cent life-threatening share decide which explanations exist; wider bounds would explain more bases with larger changes. The expected-coverage approximation, kept in check by the dispatch radius, still approximates the probability that some ambulance arrives in time. The busy fraction is one system-wide value per period, from the period's mean workload; it ignores variation between hours and between areas, which probably overstates coverage in the busiest hours and areas. Service time is fixed at 60 minutes and was not varied. Finally, 30 and 20 scenarios, chosen under a compute budget, leave each base's stability measures with wide sampling error.

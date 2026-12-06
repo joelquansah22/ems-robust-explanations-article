@@ -1,0 +1,32 @@
+== Stage 6 mean demand: 16 settings (cut a), bases fixed across variants (cut b), 6 workers; keep-awake True ==
+  baselines: 16 tasks, 0 to run
+baselines: 0chunk [00:00, ?chunk/s]baselines: 0chunk [00:00, ?chunk/s]
+  losses (main settings): 228 tasks, 0 to run
+losses (main settings): 0chunk [00:00, ?chunk/s]losses (main settings): 0chunk [00:00, ?chunk/s]
+  weekday_peak/main: 0 checkpoints copied from Stage 4 (same bases and allocation)
+  losses (variants, fixed bases): 40 tasks, 0 to run
+losses (variants, fixed bases): 0chunk [00:00, ?chunk/s]losses (variants, fixed bases): 0chunk [00:00, ?chunk/s]
+  directions: 210 tasks, 186 to run
+directions:   0%|          | 0/8 [00:00<?, ?chunk/s]directions:  12%|#2        | 1/8 [00:19<02:18, 19.78s/chunk]directions:  25%|##5       | 2/8 [00:38<01:53, 18.88s/chunk]directions:  38%|###7      | 3/8 [01:01<01:45, 21.19s/chunk]directions:  50%|#####     | 4/8 [01:14<01:11, 17.88s/chunk]directions:  62%|######2   | 5/8 [01:33<00:54, 18.05s/chunk]directions:  75%|#######5  | 6/8 [01:51<00:36, 18.05s/chunk]directions: 100%|##########| 8/8 [02:07<00:00, 13.13s/chunk]directions: 100%|##########| 8/8 [02:07<00:00, 15.92s/chunk]
+  ties: 72 tasks, 64 to run
+ties:   0%|          | 0/3 [00:00<?, ?chunk/s]ties: 100%|##########| 3/3 [00:12<00:00,  4.02s/chunk]ties: 100%|##########| 3/3 [00:12<00:00,  4.02s/chunk]
+          period  setting  fleet     q  expected_coverage  z_opt  n_bases                          note  n_nontrivial  n_zero_change  n_none  n_at_max  best_rate  best_lt_share  best_joint  n_at_bound  n_tied  median_norm_nontrivial  time_limit_hits
+   weekday_night     main     75 0.526              1.000 13.441        0 no marginal bases (saturated)           NaN            NaN     NaN       NaN        NaN            NaN         NaN         NaN     NaN                     NaN              NaN
+   weekday_night  rho0.65     86 0.458              1.000 13.442        0 no marginal bases (saturated)           NaN            NaN     NaN       NaN        NaN            NaN         NaN         NaN     NaN                     NaN              NaN
+   weekday_night  rho0.85     66 0.597              1.000 13.439        0 no marginal bases (saturated)           NaN            NaN     NaN       NaN        NaN            NaN         NaN         NaN     NaN                     NaN              NaN
+   weekday_night    thr12     75 0.526              1.000 13.438        0 no marginal bases (saturated)           NaN            NaN     NaN       NaN        NaN            NaN         NaN         NaN     NaN                     NaN              NaN
+   weekday_night    thr20     75 0.526              1.000 13.442        0 no marginal bases (saturated)           NaN            NaN     NaN       NaN        NaN            NaN         NaN         NaN     NaN                     NaN              NaN
+   weekday_night allcalls     75 0.526              1.000 34.567        0 no marginal bases (saturated)           NaN            NaN     NaN       NaN        NaN            NaN         NaN         NaN     NaN                     NaN              NaN
+    weekday_peak     main    105 0.727              0.987 26.479        8                           NaN           5.0            0.0     3.0       0.0        4.0            0.0         1.0         1.0     0.0                   0.844              0.0
+    weekday_peak  rho0.65    122 0.626              0.999 26.792        8                           NaN           4.0            1.0     3.0       0.0        2.0            0.0         2.0         0.0     0.0                   0.906              0.0
+    weekday_peak  rho0.85     93 0.821              0.926 24.843        8                           NaN           5.0            0.0     3.0       0.0        4.0            0.0         1.0         0.0     0.0                   0.375              0.0
+    weekday_peak    thr12    105 0.727              0.963 25.831        8                           NaN           7.0            0.0     1.0       0.0        5.0            0.0         2.0         1.0     0.0                   0.531              0.0
+    weekday_peak    thr20    105 0.727              0.997 26.734        8                           NaN           0.0            1.0     7.0       0.0        0.0            0.0         0.0         0.0     0.0                     NaN              0.0
+    weekday_peak allcalls    105 0.727              0.988 64.114        8                           NaN           3.0            0.0     5.0       0.0        3.0            0.0         0.0         0.0     0.0                   0.641              0.0
+weekday_shoulder     main    103 0.694              0.994 24.127        8                           NaN           4.0            0.0     4.0       0.0        4.0            0.0         0.0         0.0     0.0                   0.508              0.0
+   weekend_night     main     77 0.575              0.997 14.464        8                           NaN           0.0            0.0     8.0       0.0        0.0            0.0         0.0         0.0     0.0                     NaN              0.0
+weekend_shoulder     main     87 0.677              1.000 21.496        0 no marginal bases (saturated)           NaN            NaN     NaN       NaN        NaN            NaN         NaN         NaN     NaN                     NaN              NaN
+    weekend_peak     main     94 0.723              0.991 23.177        8                           NaN           4.0            0.0     4.0       0.0        1.0            0.0         3.0         0.0     0.0                   1.625              0.0
+
+  Marginal bases (main setting): weekday_night: []; weekday_peak: ['11238', '11207', '11216', '11208', '11218', '11225', '11211', '11201']; weekday_shoulder: ['11204', '11249', '11207', '11221', '11217', '11216', '11208', '11211']; weekend_night: ['11221', '11207', '11249', '11228', '11220', '11216', '11209', '11217']; weekend_shoulder: []; weekend_peak: ['11228', '11211', '11218', '11209', '11208', '11216', '11220', '11217']
+  This job 2.3 min; Stage 6 real compute since resume 2.3 min; pool restarts 0

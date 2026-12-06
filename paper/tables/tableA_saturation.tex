@@ -1,0 +1,51 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{threeparttable}
+\caption{Saturation by period and setting at mean demand. A period is saturated when no base's loss reaches the selection floor of 100 times the solver tolerance.}
+\label{tab:saturation}
+\begin{tabular}{lrrrrrr}
+\toprule
+Setting & Fleet & $q_t$ & Expected & Largest & Selection & Marginal \\
+ & & & coverage & loss & floor & bases \\
+\midrule
+\multicolumn{7}{l}{\emph{Weekday night}} \\
+Main & 75 & 0.526 & 1.0000 & 3.66e-06 & 1.34e-04 & 0 \\
+$\rho = 0.65$ & 86 & 0.458 & 1.0000 & 6.86e-07 & 1.34e-04 & 0 \\
+$\rho = 0.85$ & 66 & 0.597 & 0.9998 & 7.45e-05 & 1.34e-04 & 0 \\
+$T = 12$ min & 75 & 0.526 & 0.9998 & 7.04e-05 & 1.34e-04 & 0 \\
+$T = 20$ min & 75 & 0.526 & 1.0000 & 4.02e-07 & 1.34e-04 & 0 \\
+All calls as weight & 75 & 0.526 & 1.0000 & 8.92e-06 & 3.46e-04 & 0 \\
+\addlinespace
+\multicolumn{7}{l}{\emph{Weekday peak}} \\
+Main & 105 & 0.727 & 0.9874 & 3.95e-03 & 2.65e-04 & 8 \\
+$\rho = 0.65$ & 122 & 0.626 & 0.9991 & 4.37e-04 & 2.68e-04 & 8 \\
+$\rho = 0.85$ & 93 & 0.821 & 0.9264 & 2.01e-02 & 2.48e-04 & 8 \\
+$T = 12$ min & 105 & 0.727 & 0.9632 & 8.98e-03 & 2.58e-04 & 8 \\
+$T = 20$ min & 105 & 0.727 & 0.9969 & 1.25e-03 & 2.67e-04 & 8 \\
+All calls as weight & 105 & 0.727 & 0.9876 & 8.67e-03 & 6.41e-04 & 8 \\
+\addlinespace
+\multicolumn{7}{l}{\emph{Weekday shoulder}} \\
+Main & 103 & 0.694 & 0.9936 & 2.29e-03 & 2.41e-04 & 8 \\
+\addlinespace
+\multicolumn{7}{l}{\emph{Weekend night}} \\
+Main & 77 & 0.575 & 0.9975 & 9.56e-04 & 1.45e-04 & 8 \\
+\addlinespace
+\multicolumn{7}{l}{\emph{Weekend shoulder}} \\
+Main & 87 & 0.677 & 0.9997 & 1.37e-04 & 2.15e-04 & 0 \\
+\addlinespace
+\multicolumn{7}{l}{\emph{Weekend peak}} \\
+Main & 94 & 0.723 & 0.9909 & 3.41e-03 & 2.32e-04 & 8 \\
+$\rho = 0.65$ & 108 & 0.629 & 0.9993 & 4.31e-04 & 2.34e-04 & 8 \\
+$\rho = 0.85$ & 83 & 0.819 & 0.9390 & 1.53e-02 & 2.20e-04 & 8 \\
+$T = 12$ min & 94 & 0.723 & 0.9735 & 6.72e-03 & 2.28e-04 & 8 \\
+$T = 20$ min & 94 & 0.723 & 0.9977 & 1.32e-03 & 2.33e-04 & 8 \\
+All calls as weight & 94 & 0.723 & 0.9910 & 2.89e-03 & 5.78e-04 & 8 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item Settings: Main ($\rho = 0.75$, $T = 15$ minutes, life-threatening calls as weight); $\rho = 0.65$ and $\rho = 0.85$ (target utilisation); $T = 12$ min and $T = 20$ min (coverage threshold); All calls as weight (all calls instead of life-threatening calls as the demand weight). Every other parameter is as in Main. Variants were run for weekday night, weekday peak and weekend peak only. Largest loss is over the bases whose loss was computed.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

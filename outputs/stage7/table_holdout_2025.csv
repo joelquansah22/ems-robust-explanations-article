@@ -1,0 +1,17 @@
+period,zipcode,x_bar_train,x_2025,change_2025_pct,gains_with_no_change_2025,mean_cf_valid_2025,n_single_valid_train,n_scenarios,single_share_valid_2025,robust_exists,robust_valid_2025
+weekday_peak,11238,0,0,1.963,False,False,15,30,0.4,False,
+weekday_peak,11207,8,8,4.689,False,False,29,30,0.3103448275862069,True,True
+weekday_peak,11216,1,1,6.863,False,True,30,30,0.7666666666666667,True,True
+weekday_peak,11208,0,0,2.239,False,False,29,30,0.5172413793103449,True,True
+weekday_peak,11218,5,4,-6.961,False,,2,30,0.0,False,
+weekday_peak,11225,0,0,1.086,False,,0,30,,False,
+weekday_peak,11211,0,0,-2.097,False,,6,30,0.0,False,
+weekday_peak,11201,0,0,12.532,False,False,30,30,0.4,True,True
+weekend_peak,11228,0,0,-0.906,False,False,10,20,0.0,False,
+weekend_peak,11211,0,0,-2.097,False,,7,20,0.14285714285714285,False,
+weekend_peak,11218,0,0,-6.961,False,,0,20,,False,
+weekend_peak,11209,0,0,2.422,False,True,19,20,0.631578947368421,True,True
+weekend_peak,11208,0,0,2.239,False,True,19,20,0.3684210526315789,True,True
+weekend_peak,11216,0,0,6.863,False,,3,20,0.0,False,
+weekend_peak,11220,0,0,-2.667,False,,0,20,,False,
+weekend_peak,11217,0,0,0.144,False,False,8,20,0.125,False,

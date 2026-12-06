@@ -1,0 +1,29 @@
+{
+ "direction": "joint",
+ "valid": true,
+ "solves": 8,
+ "solve_times": [
+  0.0703505000565201,
+  0.06747899996116757,
+  0.07665820000693202,
+  0.073164600180462,
+  0.059696099953725934,
+  0.05794369988143444,
+  0.16483399993740022,
+  0.17353260004892945
+ ],
+ "time_limit_hits": 0,
+ "step": 0.0078125,
+ "delta": {
+  "rate_per_hour": 0.0078125,
+  "lt_share": 0.00234375,
+  "travel_factor_local": 0.00390625
+ },
+ "norm": 0.0234375,
+ "support": [
+  "rate_per_hour",
+  "lt_share",
+  "travel_factor_local"
+ ],
+ "runtime_s": 0.8420585999265313
+}

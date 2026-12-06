@@ -1,0 +1,47 @@
+== Projection: 8 bases x 30 scenarios, 6 workers at 1.97 solves/s ==
+  Validity transfer: 5 other scenarios -> at most 2,400 solves
+  Expected 7,440 solves -> 63 min; worst 13,470 solves -> 114 min (limit 120 min in total, jobs of under 60 min)
+== Stage 5: weekday_peak, rho 0.75, fleet 105, 30 scenarios, bases ['11238', '11207', '11216', '11208', '11218', '11225', '11211', '11201'] ==
+  Scenario Brooklyn calls/h: mean 64.89 (mean demand 64.92), range 63.33-66.57; LT calls/h range 25.65-27.72
+  baselines: 30 tasks, 0 to run
+baselines: 0chunk [00:00, ?chunk/s]baselines: 0chunk [00:00, ?chunk/s]
+  zero+tie: 240 tasks, 0 to run
+zero+tie: 0chunk [00:00, ?chunk/s]zero+tie: 0chunk [00:00, ?chunk/s]
+  directions: 684 tasks, 579 to run
+directions:   0%|          | 0/25 [00:00<?, ?chunk/s]directions:   4%|4         | 1/25 [00:59<23:58, 59.95s/chunk]directions:   8%|8         | 2/25 [01:38<18:11, 47.44s/chunk]directions:  12%|#2        | 3/25 [02:34<18:49, 51.34s/chunk]directions:  16%|#6        | 4/25 [03:11<15:55, 45.52s/chunk]directions:  20%|##        | 5/25 [03:55<14:58, 44.93s/chunk]directions:  24%|##4       | 6/25 [04:45<14:49, 46.80s/chunk]directions:  28%|##8       | 7/25 [05:36<14:24, 48.04s/chunk]directions:  32%|###2      | 8/25 [06:34<14:34, 51.43s/chunk]directions:  36%|###6      | 9/25 [07:21<13:17, 49.84s/chunk]directions:  40%|####      | 10/25 [08:23<13:26, 53.79s/chunk]directions:  44%|####4     | 11/25 [09:21<12:51, 55.09s/chunk]directions:  48%|####8     | 12/25 [10:33<13:02, 60.19s/chunk]directions:  52%|#####2    | 13/25 [11:34<12:04, 60.37s/chunk]directions:  56%|#####6    | 14/25 [12:09<09:40, 52.74s/chunk]directions:  60%|######    | 15/25 [13:02<08:48, 52.83s/chunk]directions:  64%|######4   | 16/25 [13:31<06:51, 45.72s/chunk]directions:  68%|######8   | 17/25 [14:17<06:04, 45.58s/chunk]directions:  72%|#######2  | 18/25 [15:09<05:32, 47.50s/chunk]directions:  76%|#######6  | 19/25 [15:52<04:37, 46.28s/chunk]directions:  80%|########  | 20/25 [16:27<03:34, 42.87s/chunk]directions:  84%|########4 | 21/25 [17:25<03:10, 47.56s/chunk]directions:  88%|########8 | 22/25 [18:08<02:18, 46.16s/chunk]directions:  92%|#########2| 23/25 [18:58<01:34, 47.32s/chunk]directions:  96%|#########6| 24/25 [20:24<00:58, 58.78s/chunk]directions: 100%|##########| 25/25 [20:43<00:00, 46.88s/chunk]directions: 100%|##########| 25/25 [20:43<00:00, 49.74s/chunk]
+  transfer: 152 tasks, 152 to run
+transfer:   0%|          | 0/7 [00:00<?, ?chunk/s]transfer:  14%|#4        | 1/7 [00:58<05:53, 58.98s/chunk]transfer:  29%|##8       | 2/7 [01:59<05:00, 60.06s/chunk]transfer:  43%|####2     | 3/7 [03:01<04:02, 60.71s/chunk]transfer:  57%|#####7    | 4/7 [04:19<03:23, 67.81s/chunk]transfer:  71%|#######1  | 5/7 [05:16<02:07, 63.64s/chunk]transfer:  86%|########5 | 6/7 [06:22<01:04, 64.68s/chunk]transfer: 100%|##########| 7/7 [06:51<00:00, 52.75s/chunk]transfer: 100%|##########| 7/7 [06:51<00:00, 58.73s/chunk]
+
+== Per base, across scenarios ==
+zipcode  x_star_mean x_star_scenarios  explainable_share  n_valid  support_instability  magnitude_cv  validity_transfer  tie_share  trivial_share  demand_change_median  demand_change_min  demand_change_max
+  11238            0              0-0              0.500       15                0.419         0.247              0.227      0.000          0.000                 0.922              0.688              1.000
+  11207            8              4-9              0.900       27                0.536         1.152              0.474      0.033          0.133                 0.188              0.000              1.000
+  11216            1              0-1              1.000       30                0.248         0.781              0.460      0.033          0.067                 0.336              0.000              0.734
+  11208            0              0-0              0.967       29                0.517         0.320              0.503      0.000          0.000                 0.844              0.719              0.984
+  11218            5              1-5              0.500       15                0.514         1.255              0.267      0.067          0.200                 0.031              0.000              0.922
+  11225            0              0-0              0.000        0                  NaN           NaN                NaN      0.000          0.000                   NaN                NaN                NaN
+  11211            0              0-0              0.200        6                0.000         0.081              0.067      0.000          0.000                 0.891              0.828              0.984
+  11201            0              0-0              1.000       30                0.186         0.318              0.520      0.000          0.000                 0.727              0.344              0.984
+
+  Supports by base:
+   11238: none within bounds x15; {rate_per_hour, lt_share} x11; {rate_per_hour} x4   at bound in 2 valid scenarios
+   11207: {rate_per_hour} x18; {} x4; none within bounds x3; {rate_per_hour, lt_share} x3; {lt_share} x2   at bound in 1 valid scenarios   at floor in 1
+   11216: {rate_per_hour} x26; {rate_per_hour, lt_share} x2; {} x2
+   11208: {rate_per_hour, lt_share} x15; {rate_per_hour} x14; none within bounds x1   [valid only at the bound under mean demand]
+   11218: none within bounds x15; {rate_per_hour} x9; {} x6   [none within bounds under mean demand]
+   11225: none within bounds x30   [none within bounds under mean demand]
+   11211: none within bounds x24; {rate_per_hour, lt_share} x6   [none within bounds under mean demand]
+   11201: {rate_per_hour} x27; {rate_per_hour, lt_share} x3
+
+== Go / no-go (all scenarios) ==
+  Median support_instability = 0.419 (support if > 0.2): YES
+  Median validity_transfer   = 0.460 (support if < 0.8): YES
+  Bases with explainable_share in [0.2, 0.8]: ['11238', '11218', '11211']: YES
+  Hypothesis HAS SUPPORT under the stated rule.
+
+== Solver time-limit hits (30 s; incumbent kept) ==
+  (scenario, base) results with any hit: 0 of 240; total hits 0
+
+== Timing (this job; earlier jobs' work was read from checkpoints) ==
+  Solves recorded in all checkpoints: 5605; median in-worker solve 1.49 s; pool restarts in stage: 0; this job 27.6 min
+  Direction searches hitting the solver time limit: 0

@@ -1,0 +1,9 @@
+zipcode,x_star,loss,best_direction,support,delta_rate_per_hour,delta_lt_share,delta_travel_factor_local,norm,valid_directions,solves,runtime_s,time_limit_hits
+11218,1,0.0002799567664091285,travel_factor_local,{travel_factor_local},0.0,0.0,0.11328125,0.2265625,"rate_per_hour, travel_factor_local, joint",40,11.710242299828678,0
+11221,2,0.0002799567670663805,travel_factor_local,{travel_factor_local},0.0,0.0,0.078125,0.15625,"rate_per_hour, travel_factor_local, joint",40,13.306922300020233,0
+11209,0,0.0002799567671374348,travel_factor_local,{travel_factor_local},0.0,0.0,0.0078125,0.015625,"rate_per_hour, lt_share, travel_factor_local, joint",42,15.827503100037575,0
+11210,0,0.0006234488516625447,travel_factor_local,{travel_factor_local},0.0,0.0,0.0234375,0.046875,"rate_per_hour, travel_factor_local, joint",34,11.286055399803445,0
+11235,2,0.0007831505248390158,travel_factor_local,{travel_factor_local},0.0,0.0,0.06640625,0.1328125,"rate_per_hour, lt_share, travel_factor_local, joint",48,19.50427069980651,0
+11208,0,0.0008603536836702119,travel_factor_local,{travel_factor_local},0.0,0.0,0.07421875,0.1484375,"rate_per_hour, travel_factor_local, joint",38,18.150712399976328,0
+11220,7,0.0009665901542277311,travel_factor_local,{travel_factor_local},0.0,0.0,0.03125,0.0625,"rate_per_hour, lt_share, travel_factor_local, joint",44,16.36512179975398,0
+11206,8,0.001209176654963784,travel_factor_local,{travel_factor_local},0.0,0.0,0.375,0.75,"travel_factor_local, joint",31,14.265538100386038,0

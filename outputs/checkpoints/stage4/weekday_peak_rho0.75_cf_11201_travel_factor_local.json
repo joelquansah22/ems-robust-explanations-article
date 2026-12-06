@@ -1,0 +1,27 @@
+{
+ "direction": "travel_factor_local",
+ "valid": true,
+ "solves": 8,
+ "solve_times": [
+  0.0486780998762697,
+  0.06573500018566847,
+  0.06530490005388856,
+  0.05963360005989671,
+  0.05396040016785264,
+  0.05753079988062382,
+  0.1674470000434667,
+  0.16363710002042353
+ ],
+ "time_limit_hits": 0,
+ "step": 0.0078125,
+ "delta": {
+  "rate_per_hour": 0.0,
+  "lt_share": 0.0,
+  "travel_factor_local": 0.00390625
+ },
+ "norm": 0.0078125,
+ "support": [
+  "travel_factor_local"
+ ],
+ "runtime_s": 0.7778567001223564
+}

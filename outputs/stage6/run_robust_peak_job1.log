@@ -1,0 +1,21 @@
+== Stage 6 robust counterfactuals: weekday_peak, 30 scenarios, 4 bisection steps; eligible (explainable_share >= 0.7): ['11207', '11216', '11208', '11201']; not eligible: ['11238', '11218', '11225', '11211'] ==
+  round 0: 120 tasks, 120 to run
+round 0:   0%|          | 0/5 [00:00<?, ?chunk/s]round 0:  40%|####      | 2/5 [00:10<00:16,  5.46s/chunk]round 0: 100%|##########| 5/5 [00:22<00:00,  4.29s/chunk]round 0: 100%|##########| 5/5 [00:22<00:00,  4.43s/chunk]
+  round 1: 120 tasks, 120 to run
+round 1:   0%|          | 0/5 [00:00<?, ?chunk/s]round 1:  40%|####      | 2/5 [00:12<00:18,  6.17s/chunk]round 1:  80%|########  | 4/5 [00:25<00:06,  6.42s/chunk]round 1: 100%|##########| 5/5 [00:32<00:00,  6.48s/chunk]
+  round 2: 120 tasks, 120 to run
+round 2:   0%|          | 0/5 [00:00<?, ?chunk/s]round 2:  60%|######    | 3/5 [00:13<00:08,  4.48s/chunk]round 2: 100%|##########| 5/5 [00:22<00:00,  4.56s/chunk]
+  round 3: 120 tasks, 120 to run
+round 3:   0%|          | 0/5 [00:00<?, ?chunk/s]round 3:  60%|######    | 3/5 [00:14<00:09,  4.85s/chunk]round 3: 100%|##########| 5/5 [00:22<00:00,  4.44s/chunk]
+  round 4: 120 tasks, 120 to run
+round 4:   0%|          | 0/5 [00:00<?, ?chunk/s]round 4:  60%|######    | 3/5 [00:12<00:08,  4.31s/chunk]round 4: 100%|##########| 5/5 [00:21<00:00,  4.27s/chunk]
+      period zipcode  explainable_share  eligible  bisection_steps  n_scenarios  median_single_norm  median_single_norm_same_direction       result direction  step  robust_norm  validity  robust_delta_rate_per_hour  robust_delta_lt_share  norm_ratio_robust_to_median
+weekday_peak   11238              0.500     False                4           30               1.562                              1.781 not eligible       NaN   NaN          NaN       NaN                         NaN                    NaN                          NaN
+weekday_peak   11207              0.967      True                4           30               0.641                              1.328       robust     joint 1.000        2.000     0.933                       1.000                  0.300                        3.122
+weekday_peak   11216              1.000      True                4           30               0.477                              1.469       robust     joint 0.750        1.500     0.967                       0.750                  0.225                        3.148
+weekday_peak   11208              0.967      True                4           30               1.438                              1.625       robust     joint 0.938        1.875     0.933                       0.938                  0.281                        1.304
+weekday_peak   11218              0.067     False                4           30               0.789                              0.789 not eligible       NaN   NaN          NaN       NaN                         NaN                    NaN                          NaN
+weekday_peak   11225              0.000     False                4           30                 NaN                                NaN not eligible       NaN   NaN          NaN       NaN                         NaN                    NaN                          NaN
+weekday_peak   11211              0.200     False                4           30               1.781                              1.781 not eligible       NaN   NaN          NaN       NaN                         NaN                    NaN                          NaN
+weekday_peak   11201              1.000      True                4           30               0.750                              1.156       robust     joint 0.688        1.375     0.933                       0.688                  0.206                        1.833
+  This job 2.0 min; Stage 6 cumulative 8.7 min; pool restarts 0

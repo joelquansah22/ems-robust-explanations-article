@@ -1,0 +1,25 @@
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{threeparttable}
+\caption{Time periods, demand, calibrated travel-time parameters and fleets at target utilisation 0.75. Demand is estimated from 2023--2024 calls.}
+\label{tab:periods}
+\begin{tabular}{llrrrrrrrrr}
+\toprule
+Period & Hours & $n_h$ & \multicolumn{3}{c}{Calls per hour} & Travel & $b_t$ & $\sigma_t$ & Fleet & $q_t$ \\\cmidrule(lr){4-6}
+ & & & Mean & Peak & LT & (min) & & & $P_t$ & \\
+\midrule
+Weekday night & 23:00--09:00 & 10 & 34.6 & 48.8 & 13.4 & 8.4 & 1.10 & 0.52 & 75 & 0.526 \\
+Weekday peak & 09:00--16:00 & 7 & 64.9 & 66.9 & 26.8 & 10.6 & 1.66 & 0.66 & 105 & 0.727 \\
+Weekday shoulder & 16:00--23:00 & 7 & 60.7 & 65.5 & 24.3 & 10.6 & 1.62 & 0.64 & 103 & 0.694 \\
+Weekend night & 23:00--08:00 & 9 & 38.2 & 49.8 & 14.5 & 9.5 & 1.58 & 0.60 & 77 & 0.575 \\
+Weekend shoulder & 08:00--16:00 & 8 & 51.7 & 56.8 & 21.5 & 8.4 & 1.14 & 0.57 & 87 & 0.677 \\
+Weekend peak & 16:00--23:00 & 7 & 58.3 & 60.2 & 23.4 & 10.0 & 1.54 & 0.71 & 94 & 0.723 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item $n_h$: hours in the period. Calls per hour across Brooklyn: Mean, the period mean; Peak, the highest hourly mean in the period; LT, the period mean of life-threatening calls (final severity 1--3). Travel: mean observed travel time of 2023--2024 calls in the period. $b_t$: calibrated travel multiplier, with offset $a = 5.06$ minutes shared by all periods. $\sigma_t$: log-standard deviation of travel time. $q_t$: busy fraction.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

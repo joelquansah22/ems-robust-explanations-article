@@ -1,0 +1,137 @@
+seed: 20261203
+threshold_min: 15           # coverage target (minutes); main setting
+threshold_sensitivity: [12, 20]
+dispatch_delay_min: 0.5     # median dispatch time is about 24 s
+service_time_min: 60        # mean time an ambulance is busy per call; sensitivity 45 and 90
+# Fleet per period from workload (decisions after Stage 2, 2026-12-04):
+#   fleet_t = ceil(peak_hour_calls_t x (mean_travel_min_t + service_time_min) / 60 / rho)
+# peak_hour_calls_t = highest mean hourly Brooklyn call rate among the hours of period t
+# (training rates); mean_travel_min_t = observed mean travel time of 2023-2024 calls in
+# period t. Busy fraction in the MEXCLP: q_t = mean workload_t / fleet_t.
+rho: 0.75                   # main target utilisation; the only rho run with scenarios
+rho_sensitivity: [0.65, 0.85]   # mean demand only (0.55 dropped: coverage saturated at 1.0000)
+max_per_base: 10
+coverage:                   # decision after Stage 4 (2026-12-04): probabilistic coverage
+  model: probabilistic      # "binary" reproduces the first Stage 3/4 runs
+  # Travel time base i -> ZIP j is lognormal with median tau_ij (calibrated response time)
+  # and log-sd sigma_t = ln(p75_t / median_t) / 0.6745 from the observed Stage 2 quantiles.
+  # p_ij = Phi((ln(threshold) - ln(tau_ij)) / sigma_t) within the dispatch radius;
+  # p_ij = 0 where tau_ij > dispatch_radius_min (bases that far are not dispatched in practice).
+  dispatch_radius_min: 20
+  taper_width_min: 5        # p_ij x linear taper: 1 at tau <= 20, 0 at tau >= 25
+  dispatch_radius_sensitivity: [25]   # taper then runs 25 -> 30
+  output_tag: probabilistic_taper     # output/checkpoint folder suffix for this model
+  max_coverage_main: 0.995  # Stage 3 check: expected coverage at the main rho must be below this
+  min_coverage_step: 0.001  # Stage 3 check: coverage must rise by more than this between consecutive fleets
+  sigma_file: travel_sigma.csv   # in data/processed, written by scripts/stage2b_travel_spread.py
+k_cap: 12                   # starting cap on k; raised by k_cap_step while it binds
+k_cap_step: 4
+k_cap_max: 60
+n_periods_weekday: 3
+n_periods_weekend: 3
+main_periods: [weekday_peak, weekend_peak]  # periods run with scenarios; weekend_peak replaced weekday_night (saturated) on 2026-12-05
+scenarios:
+  n: 30                     # 50 -> 30 (decision 2026-12-04); run as consecutive jobs < 60 min each
+  transfer_n: 5             # validity_transfer: other scenarios tested per counterfactual (10 -> 5, 2026-12-04)
+  transfer_seed: 20261204   # seed for choosing those scenarios
+  horizon_weeks: 4          # each scenario = Poisson demand averaged over 4 weeks of that period
+counterfactual:
+  features: [rate_per_hour, lt_share]   # travel removed (decision 2026-12-04)
+  directions: 3             # 2 single-feature directions + 1 equal-weight joint direction
+  bisection_steps: 6        # precision of 1/64 of each feature's bound (7 -> 6, decision 2026-12-04)
+  alpha: 0.999999           # 1 - 1e-6: constrained allocation must be optimal up to numerical tolerance
+  max_change: {rate_per_hour: 1.0, lt_share: 0.3}  # relative bounds
+  tie_check: true           # re-solve with x_i fixed to x_i* - 1 and x_i* + 1 at each base and demand vector
+n_marginal_bases: 8
+marginal:
+  min_loss_factor: 100      # loss must be at least this x solver tolerance (mip_gap x Z_optimal)
+  exclude: ["11239"]        # isolated base (16.3 min to nearest other base; 501 m OSRM snap)
+robust_validity: 0.90
+solver:
+  time_limit_s: 30
+  mip_gap: 1.0e-7
+  threads: 1                # one HiGHS thread per solve; parallelism comes from joblib
+n_jobs: 6                   # set by worker tuning 2026-12-04 (4/6/8/12 workers: 1.66/1.97/1.25/1.60 solves/s); at most 12
+parallel:
+  backend: loky
+  task_timeout_s: 120       # per-task timeout; a timeout is treated as a hang
+  max_restarts: 2           # restart the pool at most twice per stage, then stop and report
+max_job_minutes: 60
+
+# Added in Stage 1 (implementation details, not design changes)
+paths:
+  raw_dir: .
+  processed_dir: data/processed
+  outputs_dir: outputs
+  checkpoints_dir: outputs/checkpoints
+  osrm_raw_json: osrm_table.json   # raw OSRM response, kept for reproducibility only
+expected:
+  n_zips: 38
+  n_hours: 24
+  day_types: [weekday, weekend]
+periods:
+  linkage: ward             # hierarchical clustering linkage (Grot 2024 style)
+  features: [calls, hour]   # all columns standardised (z-scores) before clustering
+  hour_encoding: cyclic     # sin and cos of 2*pi*hour/24, so 23:00 and 00:00 are neighbours
+  # Periods are named by mean call rate within each day type, lowest first.
+  names_weekday: [night, shoulder, peak]
+  names_weekend: [night, shoulder, peak]
+travel_model:               # tau_ij = a + b_t x OSRM_ij (+ dispatch_delay_min, kept separate)
+  a_bounds: [0.0, 6.0]      # one offset in minutes, shared by all periods
+  b_bounds: [1.0, 3.0]      # multiplier per period
+calibration:                # Stage 2: fit a and b_t by trace-driven simulation
+  month: "2024-10"          # one month of 2024 calls to replay (37,982 calls; no DST change)
+  warmup_days: 1            # calls from the preceding day(s) are simulated but not scored
+  targets: [0.5, 0.75]      # match simulated median and 75th percentile per period
+  diagnostic_quantiles: [0.9]   # reported only, no pass/fail
+  rho: 0.65                 # simulation fleet = fleet_t at this rho, allocated in proportion to period demand
+  max_iter: 20              # fixed-point iterations (simulate, then refit a_t and b)
+  converge_tol: 0.01        # stop when no parameter moves more than this
+  # Acceptance checks
+  median_tol: 0.10
+  p75_tol: 0.15
+  max_wait_min: 2.0         # a call "waits" if no ambulance is assigned within this time
+  max_wait_share: 0.05      # fewer than this share of calls may wait, in every period
+  coverage_thresholds: [12, 15, 20]   # reported
+  coverage_check_threshold: 15
+  min_median_zips_covered: 3   # check: median base covers at least this many ZIPs within 15 min, every period
+stage5:
+  period: weekday_peak
+  job_stop_fraction: 0.8    # stop starting new chunks after this share of max_job_minutes; rerun resumes
+  chunk_per_worker: 4       # tasks per chunk = n_jobs x this
+  max_total_minutes: 120    # stop before starting if the projection exceeds this
+stage7:
+  max_minutes: 15               # stop if the hold-out projection exceeds this (decision 2026-12-05)
+stage6:
+  scenario_periods: [weekday_peak, weekday_night]   # weekday_peak reuses the Stage 5 checkpoints
+  target_views: [planner, own]   # planner = x_i(mean demand) + 1 (main); own = x_i*(s) + 1 (robustness)
+  robust_min_explainable: 0.5    # robust counterfactuals only for bases at or above this (planner view)
+  mean_demand_settings:          # run for all six periods; 'main' = rho 0.75, threshold 15, LT weight
+    - {label: main}
+    - {label: rho0.65, rho: 0.65}
+    - {label: rho0.85, rho: 0.85}
+    - {label: thr12, threshold: 12}
+    - {label: thr20, threshold: 20}
+    - {label: allcalls, demand: all}
+  max_total_minutes: 120         # stop before starting if the projection exceeds this
+  resume_budget_minutes: 40      # real compute for the rest of Stage 6 (decision 2026-12-04, after the standby stop)
+  resume_hard_stop_minutes: 50   # stop and report if real compute passes this
+  cuts:                          # applied in order until the projection is within resume_budget_minutes
+    a_variant_periods: [weekday_peak, weekday_night, weekend_peak]   # weekday_night kept as saturation evidence
+    b_fixed_bases_across_variants: true
+    c_robust: {bisection_steps: 4, min_explainable: 0.7}
+    d_night_scenarios: 20          # historical (weekday_night dropped)
+  scenario_counts: {weekend_peak: 20}   # periods with fewer scenarios than scenarios.n (decision 2026-12-05)
+  stage5_rate_solves_per_s: 2.59 # measured Stage 5 throughput (5,605 solves in 36.1 min, 6 workers)
+  stage5_median_solve_s: 1.49    # median in-worker solve in Stage 5 (rates are scaled by solve-time ratio)
+stage4:
+  period: weekday_peak
+  flip_check_bases: 2       # bases checked at 9 evenly spaced points per direction
+  flip_check_points: 9
+  slow_solve_stop_s: 6.0    # Stage 4 only: stop and report if the median parallel solve is slower (1.0 -> 6.0, 2026-12-04)
+stage3:
+  period: weekday_peak      # busiest weekday period
+  rhos: [0.65, 0.75, 0.85]
+  demand_column: lt_rate_per_hour   # d_j = expected life-threatening calls per hour
+  k4_zips: ["11207", "11212", "11208"]
+  n_low_demand: 10          # compare against the 10 lowest-demand ZIPs

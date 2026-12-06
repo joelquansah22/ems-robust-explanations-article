@@ -1,0 +1,103 @@
+== Stage 4: weekday_peak, rho 0.75 (fleet 105; weekday_night fleet at this rho: 75) ==
+  q = 0.7272, threshold 15 min, alpha = 0.999999, MIP gap 1e-07, HiGHS threads 1, up to 12 workers, task timeout 120 s
+  Baseline: Z = 25.458041, status Optimal, k cap 24 (tried [12, 16, 20, 24]), solve 0.073 s, gap 1.4e-15
+  Loss solves: 38 in 3.6 s wall
+
+         x_star      loss  loss_rel  lt_rate_per_hour                        note  selected
+zipcode                                                                                    
+11228         0  0.000063  0.000002          0.250958  loss below 100 x tolerance     False
+11214         7  0.000234  0.000009          0.671045  loss below 100 x tolerance     False
+11220         5  0.000400  0.000016          0.875205                                  True
+11209         3  0.000599  0.000024          0.581554                                  True
+11201         1  0.000744  0.000029          1.317187                                  True
+11217         7  0.000818  0.000032          0.695950                                  True
+11226         2  0.001302  0.000051          1.171866                                  True
+11219         1  0.001577  0.000062          0.334154                                  True
+11204         5  0.001813  0.000071          0.422003                                  True
+11232         0  0.001813  0.000071          0.304050                                  True
+11212         7  0.001945  0.000076          1.632731                                 False
+11221         5  0.002072  0.000081          0.896825                                 False
+11206         4  0.002095  0.000082          1.132731                                 False
+11218         3  0.002331  0.000092          0.444992                                 False
+11239         3  0.002344  0.000092          0.290093         excluded (isolated)     False
+11205         3  0.002566  0.000101          0.483580                                 False
+11238         0  0.002566  0.000101          0.655172                                 False
+11229         9  0.002720  0.000107          0.587849                                 False
+11225         7  0.003551  0.000139          0.587849                                 False
+11208         0  0.003743  0.000147          1.194034                                 False
+11223         0  0.004350  0.000171          0.545156                                 False
+11215         6  0.004443  0.000175          0.625068                                 False
+11203         0  0.004710  0.000185          0.956212                                 False
+11234         6  0.004826  0.000190          0.692939                                 False
+11233         0  0.005882  0.000231          1.037493                                 False
+11222         0  0.006273  0.000246          0.332786                                 False
+11211         5  0.006757  0.000265          0.472359                                 False
+11236         7  0.007010  0.000275          0.878489                                 False
+11237         0  0.008132  0.000319          0.477285                                 False
+11224         0  0.009081  0.000357          0.807882                                 False
+11216         0  0.010215  0.000401          0.706897                                 False
+11230         0  0.010342  0.000406          0.504652                                 False
+11207         9  0.011230  0.000441          1.555556                                 False
+11235         0  0.011321  0.000445          0.795567                                 False
+11210         0  0.015243  0.000599          0.542693                                 False
+11231         0  0.015993  0.000628          0.373837                                 False
+11213         0  0.024019  0.000943          0.794472                                 False
+11249         0  0.025216  0.000990          0.188287                                 False
+
+  Solver tolerance = gap x Z = 2.546e-06; minimum loss for selection = 2.546e-04; trivial-at-zero threshold (1 - alpha) x Z = 2.546e-05
+  Bases with loss below the minimum: 2; trivial at zero: 0
+  Selected marginal bases: ['11220', '11209', '11201', '11217', '11226', '11219', '11204', '11232']
+
+  Timing sample: median parallel solve 0.089 s over 38 solves
+  Projection: up to 512 counterfactual + 144 flip-check solves, 12 workers -> about 0.1 min
+
+== Counterfactuals (mean demand) ==
+zipcode  x_star   loss      best_direction               support  delta_rate_per_hour  delta_lt_share  delta_travel_factor_local   norm                                    valid_directions  solves  runtime_s  time_limit_hits
+  11220       5 0.0004 travel_factor_local {travel_factor_local}                  0.0             0.0                     0.0703 0.1406                          travel_factor_local, joint      24     2.1375                0
+  11209       3 0.0006 travel_factor_local {travel_factor_local}                  0.0             0.0                     0.0352 0.0703                          travel_factor_local, joint      22     1.9338                0
+  11201       1 0.0007 travel_factor_local {travel_factor_local}                  0.0             0.0                     0.0039 0.0078                          travel_factor_local, joint      20     2.1722                0
+  11217       7 0.0008 travel_factor_local {travel_factor_local}                  0.0             0.0                     0.0039 0.0078           rate_per_hour, travel_factor_local, joint      33     3.9288                0
+  11226       2 0.0013 travel_factor_local {travel_factor_local}                  0.0             0.0                     0.0234 0.0469 rate_per_hour, lt_share, travel_factor_local, joint      44     4.4298                0
+  11219       1 0.0016 travel_factor_local {travel_factor_local}                  0.0             0.0                     0.1328 0.2656           rate_per_hour, travel_factor_local, joint      35     3.2668                0
+  11204       5 0.0018 travel_factor_local {travel_factor_local}                  0.0             0.0                     0.0781 0.1562                          travel_factor_local, joint      26     2.7184                0
+  11232       0 0.0018 travel_factor_local {travel_factor_local}                  0.0             0.0                     0.1133 0.2266                          travel_factor_local, joint      26     2.5431                0
+
+Norm by direction (blank = no counterfactual within bounds):
+direction   joint  lt_share  rate_per_hour  travel_factor_local
+zipcode                                                        
+11220      0.4219       NaN            NaN               0.1406
+11209      0.2109       NaN            NaN               0.0703
+11201      0.0234       NaN            NaN               0.0078
+11217      0.0234       NaN         0.4062               0.0078
+11226      0.1406    0.6094         0.1797               0.0469
+11219      0.7969       NaN         0.3125               0.2656
+11204      0.4688       NaN            NaN               0.1562
+11232      0.6797       NaN            NaN               0.2266
+
+== Single-flip check (condition at s = 0, 1/8, ..., 1; 1 = holds) ==
+  11220 rate_per_hour        000000000  flips=0
+  11220 lt_share             000000000  flips=0
+  11220 travel_factor_local  001111111  flips=1  bisection s* = 0.1406
+  11220 joint                001111111  flips=1  bisection s* = 0.1406
+  11209 rate_per_hour        000000000  flips=0
+  11209 lt_share             000000000  flips=0
+  11209 travel_factor_local  011111111  flips=1  bisection s* = 0.0703
+  11209 joint                011111111  flips=1  bisection s* = 0.0703
+
+== Timing ==
+  Counterfactual + flip job: 344 solves in 3.9 s wall with 12 workers -> 89.2 solves/s; pool restarts: 0
+  Runtime per base (s, summed over its 4 direction tasks): 11220: 2.1 (24 solves), 11209: 1.9 (22 solves), 11201: 2.2 (20 solves), 11217: 3.9 (33 solves), 11226: 4.4 (44 solves), 11219: 3.3 (35 solves), 11204: 2.7 (26 solves), 11232: 2.5 (26 solves)
+  Median MIP solve time (in worker, incl. model build): 0.075 s; time-limit hits: 0
+
+== Projections at the measured parallel rate (89.2 solves/s; median solve 0.075 s) ==
+  Stage 5 (weekday_peak scenarios)       expected  20,350 solves   3.8 min | worst  34,450 solves   6.4 min
+  Stage 6 job: weekday_peak              expected  27,752 solves   5.2 min | worst  30,008 solves   5.6 min
+  Stage 6 job: weekday_night             expected  48,102 solves   9.0 min | worst  64,458 solves  12.0 min
+  Stage 6 job: weekday_shoulder          expected   2,152 solves   0.4 min | worst   4,408 solves   0.8 min
+  Stage 6 job: weekend_night             expected   2,152 solves   0.4 min | worst   4,408 solves   0.8 min
+  Stage 6 job: weekend_shoulder          expected   2,152 solves   0.4 min | worst   4,408 solves   0.8 min
+  Stage 6 job: weekend_peak              expected   2,152 solves   0.4 min | worst   4,408 solves   0.8 min
+  Total Stages 5-6: expected 20 min, worst 27 min
+  Stage 6 jobs: each period runs mean demand at 3 rho + 5 sensitivities (threshold 12/20, service 45/90, all-call demand); weekday_peak adds robust counterfactuals; weekday_night adds 50 scenarios + robust.
+Total Stage 4 runtime: 0.1 min
+EXIT 0

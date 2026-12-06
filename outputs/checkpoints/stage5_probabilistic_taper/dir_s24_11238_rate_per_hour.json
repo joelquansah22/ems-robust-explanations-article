@@ -1,0 +1,11 @@
+{
+ "direction": "rate_per_hour",
+ "valid": false,
+ "solves": 2,
+ "solve_times": [
+  1.0862513999454677,
+  1.6210731999017298
+ ],
+ "time_limit_hits": 0,
+ "runtime_s": 4.732375700026751
+}

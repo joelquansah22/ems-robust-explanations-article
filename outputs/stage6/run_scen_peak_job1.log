@@ -1,0 +1,54 @@
+== Stage 6 scenarios: weekday_peak, fleet 105, 30 scenarios, bases ['11238', '11207', '11216', '11208', '11218', '11225', '11211', '11201'] ==
+  x_bar: {'11238': 0, '11207': 8, '11216': 1, '11208': 0, '11218': 5, '11225': 0, '11211': 0, '11201': 0}; scenario calls/h 63.33-66.57 (mean demand 64.92)
+  baselines: 30 tasks, 0 to run
+baselines: 0chunk [00:00, ?chunk/s]baselines: 0chunk [00:00, ?chunk/s]
+  own zero+tie: 240 tasks, 0 to run
+own zero+tie: 0chunk [00:00, ?chunk/s]own zero+tie: 0chunk [00:00, ?chunk/s]
+  own directions: 684 tasks, 0 to run
+own directions: 0chunk [00:00, ?chunk/s]own directions: 0chunk [00:00, ?chunk/s]
+  planner zero: 57 tasks, 57 to run
+planner zero:   0%|          | 0/3 [00:00<?, ?chunk/s]planner zero: 100%|##########| 3/3 [00:10<00:00,  3.34s/chunk]planner zero: 100%|##########| 3/3 [00:10<00:00,  3.34s/chunk]
+  planner directions: 171 tasks, 171 to run
+planner directions:   0%|          | 0/8 [00:00<?, ?chunk/s]planner directions:  12%|#2        | 1/8 [00:15<01:46, 15.28s/chunk]planner directions:  25%|##5       | 2/8 [00:32<01:37, 16.23s/chunk]planner directions:  38%|###7      | 3/8 [00:49<01:24, 16.90s/chunk]planner directions:  50%|#####     | 4/8 [01:10<01:13, 18.28s/chunk]planner directions:  62%|######2   | 5/8 [01:36<01:02, 21.00s/chunk]planner directions:  75%|#######5  | 6/8 [02:01<00:45, 22.64s/chunk]planner directions:  88%|########7 | 7/8 [02:26<00:23, 23.41s/chunk]planner directions: 100%|##########| 8/8 [02:44<00:00, 21.47s/chunk]planner directions: 100%|##########| 8/8 [02:44<00:00, 20.53s/chunk]
+  own transfer: 152 tasks, 0 to run
+own transfer: 0chunk [00:00, ?chunk/s]own transfer: 0chunk [00:00, ?chunk/s]
+  planner transfer: 52 tasks, 52 to run
+planner transfer:   0%|          | 0/3 [00:00<?, ?chunk/s]planner transfer:  33%|###3      | 1/3 [00:31<01:02, 31.13s/chunk]planner transfer:  67%|######6   | 2/3 [01:00<00:30, 30.11s/chunk]planner transfer: 100%|##########| 3/3 [01:10<00:00, 21.00s/chunk]planner transfer: 100%|##########| 3/3 [01:10<00:00, 23.56s/chunk]
+
+== weekday_peak, planner view (main) ==
+zipcode  x_bar x_star_range  share_none  share_zero_change  share_nontrivial  state_switch_rate  support_instability  magnitude_cv  support_instability_incl_zero  validity_transfer  validity_transfer_same_alloc  tie_share  demand_change_median  demand_change_min  demand_change_max
+  11238      0          0-0       0.500                0.0             0.500              0.517                0.419         0.247                          0.419              0.227                         0.227      0.000                 0.922              0.688              1.000
+  11207      8          4-9       0.033                0.3             0.667              0.480                0.511         0.553                          0.682              0.407                         0.619      0.033                 0.586              0.000              0.984
+  11216      1          0-1       0.000                0.0             1.000              0.000                0.186         0.590                          0.186              0.440                         0.470      0.033                 0.469              0.078              1.000
+  11208      0          0-0       0.033                0.0             0.967              0.067                0.517         0.320                          0.517              0.503                         0.503      0.000                 0.844              0.719              0.984
+  11218      5          1-5       0.933                0.0             0.067              0.129                0.000         0.238                          0.000              0.100                         0.500      0.067                 0.789              0.656              0.922
+  11225      0          0-0       1.000                0.0             0.000              0.000                  NaN           NaN                            NaN                NaN                           NaN      0.000                   NaN                NaN                NaN
+  11211      0          0-0       0.800                0.0             0.200              0.331                0.000         0.081                          0.000              0.067                         0.067      0.000                 0.891              0.828              0.984
+  11201      0          0-0       0.000                0.0             1.000              0.000                0.186         0.318                          0.186              0.520                         0.520      0.000                 0.727              0.344              0.984
+
+== Go / no-go: planner ==
+  Median support_instability (nontrivial only, main) = 0.186 vs 0.2: not above   [secondary, incl. zero change: 0.186]
+  Median validity_transfer = 0.407 vs 0.8: BELOW
+  explainable_share in [0.2, 0.8]: ['11238', '11211']
+  -> support (conditions met: 2 of 3)
+
+== weekday_peak, own view (robustness) ==
+zipcode  x_bar x_star_range  share_none  share_zero_change  share_nontrivial  state_switch_rate  support_instability  magnitude_cv  support_instability_incl_zero  validity_transfer  validity_transfer_same_alloc  tie_share  demand_change_median  demand_change_min  demand_change_max
+  11238      0          0-0       0.500              0.000             0.500              0.517                0.419         0.247                          0.419              0.227                         0.227      0.000                 0.922              0.688              1.000
+  11207      8          4-9       0.100              0.133             0.767              0.398                0.379         0.992                          0.536              0.474                         0.389      0.033                 0.359              0.000              1.000
+  11216      1          0-1       0.000              0.067             0.933              0.129                0.138         0.708                          0.248              0.460                         0.422      0.033                 0.367              0.078              0.734
+  11208      0          0-0       0.033              0.000             0.967              0.067                0.517         0.320                          0.517              0.503                         0.503      0.000                 0.844              0.719              0.984
+  11218      5          1-5       0.500              0.200             0.300              0.641                0.000         0.736                          0.514              0.267                         0.444      0.067                 0.469              0.031              0.922
+  11225      0          0-0       1.000              0.000             0.000              0.000                  NaN           NaN                            NaN                NaN                           NaN      0.000                   NaN                NaN                NaN
+  11211      0          0-0       0.800              0.000             0.200              0.331                0.000         0.081                          0.000              0.067                         0.067      0.000                 0.891              0.828              0.984
+  11201      0          0-0       0.000              0.000             1.000              0.000                0.186         0.318                          0.186              0.520                         0.520      0.000                 0.727              0.344              0.984
+
+== Go / no-go: own ==
+  Median support_instability (nontrivial only, main) = 0.186 vs 0.2: not above   [secondary, incl. zero change: 0.419]
+  Median validity_transfer = 0.460 vs 0.8: BELOW
+  explainable_share in [0.2, 0.8]: ['11238', '11218', '11211']
+  -> support (conditions met: 2 of 3)
+
+  Flags: 11208: valid only at the bound under mean demand; 11218: none within bounds under mean demand; 11225: none within bounds under mean demand; 11211: none within bounds under mean demand
+  Planner view new work: 57 cases with x*_s < x_bar, 52 new transfer tasks; time-limit hits 0
+  This job 4.3 min; Stage 6 cumulative 6.6 min; pool restarts 0

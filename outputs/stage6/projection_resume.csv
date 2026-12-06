@@ -1,0 +1,26 @@
+cuts,component,minutes
+no cuts,remaining losses,0.12150565049900895
+no cuts,mean-demand runs (36 settings),36.610866290510906
+no cuts,"weekday_night scenarios, own view (30)",21.260915355096984
+no cuts,planner-view recompute (peak + night),13.045227419046764
+no cuts,"robust (6 bases per period, 6 steps, share >= 0.5)",15.945338607597986
+cuts a,remaining losses,0.0
+cuts a,mean-demand runs (16 settings),15.317952036886323
+cuts a,"weekday_night scenarios, own view (30)",21.260915355096984
+cuts a,planner-view recompute (peak + night),13.045227419046764
+cuts a,"robust (6 bases per period, 6 steps, share >= 0.5)",15.945338607597986
+"cuts a, b",remaining losses,0.0
+"cuts a, b",mean-demand runs (16 settings),15.317952036886323
+"cuts a, b","weekday_night scenarios, own view (30)",21.260915355096984
+"cuts a, b",planner-view recompute (peak + night),13.045227419046764
+"cuts a, b","robust (6 bases per period, 6 steps, share >= 0.5)",15.945338607597986
+"cuts a, b, c",remaining losses,0.0
+"cuts a, b, c",mean-demand runs (16 settings),15.317952036886323
+"cuts a, b, c","weekday_night scenarios, own view (30)",21.260915355096984
+"cuts a, b, c",planner-view recompute (peak + night),13.045227419046764
+"cuts a, b, c","robust (4 bases per period, 4 steps, share >= 0.7)",7.5930183845704695
+"cuts a, b, c, d",remaining losses,0.0
+"cuts a, b, c, d",mean-demand runs (16 settings),15.317952036886323
+"cuts a, b, c, d","weekday_night scenarios, own view (20)",14.173943570064655
+"cuts a, b, c, d",planner-view recompute (peak + night),11.090146219652253
+"cuts a, b, c, d","robust (4 bases per period, 4 steps, share >= 0.7)",6.455056813378837

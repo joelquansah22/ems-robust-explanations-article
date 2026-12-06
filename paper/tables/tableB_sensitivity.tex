@@ -1,0 +1,34 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{threeparttable}
+\caption{Explanations of the eight marginal bases at mean demand under sensitivity settings. Marginal bases are those of each period's main setting.}
+\label{tab:sensitivity}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Setting & Fleet & Coverage & \multicolumn{3}{c}{Bases by outcome} & \multicolumn{2}{c}{Best direction} & Median \\ \cmidrule(lr){4-6}\cmidrule(lr){7-8}
+ & & & Non-trivial & Zero & None & Demand & Joint & norm \\
+\midrule
+\multicolumn{9}{l}{\emph{Weekday peak}} \\
+Main & 105 & 0.9874 & 5 & 0 & 3 & 4 & 1 & 0.844 \\
+$\rho = 0.65$ & 122 & 0.9991 & 4 & 1 & 3 & 2 & 2 & 0.906 \\
+$\rho = 0.85$ & 93 & 0.9264 & 5 & 0 & 3 & 4 & 1 & 0.375 \\
+$T = 12$ min & 105 & 0.9632 & 7 & 0 & 1 & 5 & 2 & 0.531 \\
+$T = 20$ min & 105 & 0.9969 & 0 & 1 & 7 & 0 & 0 & -- \\
+All calls as weight & 105 & 0.9876 & 3 & 0 & 5 & 3 & 0 & 0.641 \\
+\addlinespace
+\multicolumn{9}{l}{\emph{Weekend peak}} \\
+Main & 94 & 0.9909 & 4 & 0 & 4 & 1 & 3 & 1.625 \\
+$\rho = 0.65$ & 108 & 0.9993 & 2 & 2 & 4 & 2 & 0 & 0.273 \\
+$\rho = 0.85$ & 83 & 0.9390 & 1 & 0 & 7 & 0 & 1 & 1.562 \\
+$T = 12$ min & 94 & 0.9735 & 6 & 0 & 2 & 4 & 2 & 0.594 \\
+$T = 20$ min & 94 & 0.9977 & 0 & 1 & 7 & 0 & 0 & -- \\
+All calls as weight & 94 & 0.9910 & 0 & 0 & 8 & 0 & 0 & -- \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item Settings as in Table~\ref{tab:saturation}. Zero: the condition holds with no change. None: no explanation within the bounds. No base's best direction is the life-threatening share alone in any setting.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

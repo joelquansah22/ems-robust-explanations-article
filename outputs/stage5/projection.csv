@@ -1,0 +1,2 @@
+stage,workers,solves_per_s,solves_expected,solves_worst,minutes_expected,minutes_worst
+stage5,6,1.9706799090161844,9840.0,15870,83.22000911952928,134.2176366592408

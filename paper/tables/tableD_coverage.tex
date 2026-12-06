@@ -1,0 +1,22 @@
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{threeparttable}
+\caption{Best explanation of the eight marginal bases at weekday peak under three model versions (fleet 105, mean demand). The versions differ in coverage model and feature set, and each selects its own marginal bases, so the rows are not a like-for-like comparison.}
+\label{tab:coverage}
+\begin{tabular}{p{3.4cm}p{2.5cm}rrrrrrrr}
+\toprule
+Coverage model & Features & Bases & \multicolumn{4}{c}{Best direction} & None & \multicolumn{2}{c}{Valid alone} \\ \cmidrule(lr){4-7}\cmidrule(lr){9-10}
+ & & & Travel & Demand & LT & Joint & & Demand & LT \\
+\midrule
+Binary, threshold 15 min & Demand, LT share, travel & 8 & 8 & 0 & 0 & 0 & 0 & 3 & 1 \\
+Probabilistic, hard 20-min radius & Demand, LT share, travel & 8 & 8 & 0 & 0 & 0 & 0 & 7 & 3 \\
+Probabilistic, radius tapered 20--25 min & Demand, LT share & 8 & 0 & 4 & 0 & 1 & 3 & 4 & 0 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item Travel: a multiplier on travel times into the base ZIP (bound +50 per cent). Valid alone: number of bases for which the single-feature direction finds a valid change within its bound.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

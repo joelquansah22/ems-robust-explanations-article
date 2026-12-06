@@ -1,0 +1,4 @@
+term,coef,se_hc1,n_obs,periods,label
+intercept,-1.5839606007127145,1.5015889257787982,13,weekday_peak;weekend_peak,"descriptive only (OLS, HC1 robust SE; too few observations for inference)"
+log10_loss,-0.6025742830512375,0.42855525082344337,13,weekday_peak;weekend_peak,"descriptive only (OLS, HC1 robust SE; too few observations for inference)"
+lt_rate_per_hour,0.06914020105493407,0.1281158398386717,13,weekday_peak;weekend_peak,"descriptive only (OLS, HC1 robust SE; too few observations for inference)"

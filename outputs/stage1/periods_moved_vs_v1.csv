@@ -1,0 +1,5 @@
+day_type,hour_of_day,period_old,period_new
+weekday,23,weekday_shoulder,weekday_night
+weekend,8,weekend_night,weekend_shoulder
+weekend,9,weekend_night,weekend_shoulder
+weekend,23,weekend_peak,weekend_night

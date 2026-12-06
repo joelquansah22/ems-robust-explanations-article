@@ -1,0 +1,142 @@
+%% Supplementary material, compiled as its own PDF (decision 2026-12-05: former Appendices A-D).
+%% Same layout as main.tex: A4, 11 pt, single column, 1.5 line spacing.
+%% References to the main paper are written as text ("Section 4.3 of the main paper"), because the
+%% two documents are compiled separately; check them against the main PDF if its numbering changes.
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[british]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{setspace}
+\setstretch{1.5}           % as main.tex: 1.5 x the normal 11 pt baseline, about 20.4 pt
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{threeparttable}
+\usepackage{longtable}
+\usepackage{siunitx}
+\sisetup{group-separator={,},group-minimum-digits=4}
+\usepackage{float}
+\floatplacement{table}{H}          % each table directly after its heading
+\usepackage[hidelinks]{hyperref}
+
+%% Supplementary numbering: Sections S1-S4, Tables S1-S4.
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+
+\title{Supplementary material\\[0.5em]
+\large The price of robust explanations: counterfactual explanations of ambulance allocations under uncertain demand}
+\author{Author Name}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Saturation evidence}\label{app:saturation}
+
+Table~\ref{tab:saturation} lists, for every period and setting run at mean demand, the expected coverage and the largest loss from forcing one more ambulance onto a base, against the selection floor of Section~4.3 of the main paper.
+
+\input{tables/tableA_saturation}
+
+\section{Sensitivity runs at mean demand}\label{app:sensitivity}
+
+Table~\ref{tab:sensitivity} reports the explanations of each main period's eight marginal bases under the sensitivity settings.
+
+\input{tables/tableB_sensitivity}
+
+\section{Descriptive regression}\label{app:regression}
+%% outputs/stage6/regression_support_instability.csv; outputs/stage7/regression_support_instability_with_2025_change.csv
+An ordinary least-squares regression of support instability on the logarithm of the loss, the life-threatening call rate and, in a second version, the 2025 demand change, over the 13 base--period pairs with a defined value, finds no term distinguishable from zero (every coefficient within 1.6 heteroscedasticity-consistent standard errors of zero; Table~\ref{tab:regression}).
+
+\input{tables/tableC_regression}
+
+\section{Changes to the analysis plan}\label{app:changes}
+%% Every entry is sourced from the run outputs in outputs/ for the stage concerned.
+
+The analysis was run in stages, and the plan changed between stages. Table~\ref{tab:changes} lists every change to the model, the explanation method or the scenario design from the start of the travel-time calibration onwards, in the order in which it was made. The three instability conditions of Section~4.5 of the main paper were fixed before the first scenario run and were never changed. The third of them, on the explainable share, was added to the first two at that point, before any scenario result existed.
+
+\begin{small}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+%% Column widths sum to 0.92\textwidth so that, with 8 x 4 pt of column separation, the table fits the text width.
+\begin{longtable}{p{0.19\textwidth}p{0.14\textwidth}p{0.36\textwidth}p{0.23\textwidth}}
+\caption{Changes to the analysis plan.}\label{tab:changes}\\
+\toprule
+Change & When & Reason & Effect on pre-set conditions \\
+\midrule
+\endfirsthead
+\toprule
+Change & When & Reason & Effect on pre-set conditions \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Calibration: one travel-time factor per period fitted to the median $\to$ offset per period and shared multiplier fitted to the median and 90th percentile $\to$ shared offset $a$ and multiplier $b_t$ per period fitted to the median and 75th percentile (90th percentile reported only) &
+During the travel-time calibration, before any allocation run &
+First version: with the planned fleet of 60 almost every simulated call queued, and every factor fell below 1. Second version: no single multiplier fitted both quantiles in every period; the offset sat on its lower bound at weekday night, and the 90th percentile missed by up to 25 per cent. The final version passes every calibration check; its simulated 90th percentile is 7 to 27 per cent short of the observed one (Section~3.5 of the main paper). &
+None: made before any allocation or explanation. \\
+Coverage threshold 8 $\to$ 12 $\to$ 15 minutes (sensitivity 10 $\to$ 10 and 15 $\to$ 12 and 20); offset bound 5 $\to$ 6 minutes &
+During the travel-time calibration, before any allocation run &
+The observed median travel time at weekday peak, excluding dispatch, is 8.4 minutes in the calibration month (Section~3.5 of the main paper); the 10.6 minutes in Table~1 of the main paper is the 2023--2024 mean. So at 8 minutes the median base covered no ZIP in three periods. At 12 minutes the median base covered one ZIP in four periods, failing the check of at least three; a neighbouring ZIP is about 12.5 minutes away. The offset sat on its upper bound of 5 (unbounded fit 5.06). &
+None: made before any allocation or explanation. \\
+Main utilisation 0.65 $\to$ 0.75 (fleet 122 $\to$ 105 at weekday peak) &
+After the first allocation run (binary coverage), before any explanation &
+At the 0.65 fleet, expected coverage was 0.9915, close to saturation, which leaves small margins to explain. The travel-time calibration was done at 0.65 and was not repeated. &
+None: made before any scenario run. \\
+Strict condition: $\alpha = 0.999 \to 1 - 10^{-6}$; relative MIP gap $10^{-3} \to 10^{-7}$ &
+Same time &
+Near saturation the loss from forcing one more ambulance onto a marginal base is small: $1.6 \times 10^{-5}$ to $7.1 \times 10^{-5}$ of the objective in the binary run. With $\alpha = 0.999$ the condition would hold with no change. A gap looser than $1-\alpha$ moves the objective by more than the condition can resolve. &
+None: made before any scenario run. \\
+Binary $\to$ probabilistic coverage &
+After the first explanation run (binary coverage) &
+All eight explanations used only the local travel-time feature and sat on the 15-minute threshold: for six bases the change equalled the slowdown that pushed a neighbouring base past 15 minutes, and two were at the bisection floor. The binary results are kept and reported (Section~6.2 of the main paper). &
+None: made before any scenario run. \\
+Dispatch radius of 20 minutes added &
+After the first probabilistic allocation run &
+Without a radius every base--zone pair had $p_{ij} \ge 0.028$; 48 per cent of the expected ambulances in range came from bases more than 20 minutes away; expected coverage was 0.9994; two of three solves hit the time limit. &
+None: made before any scenario run. \\
+Continuous $y_{jk}$ in the probabilistic model ($x_i$ stays integer) &
+After the first run with the radius &
+With fractional coverage on the right-hand side, binary $y_{jk}$ did not converge: the gap was still $1.4 \times 10^{-3}$ after 300 seconds at the 105 fleet. The binary-coverage model is unaffected. &
+None: made before any scenario run. \\
+Travel time removed from the explanation features &
+After the explanation run with the hard radius &
+Under both coverage models, travel was the smallest explanation for all eight bases, at a coverage edge. The study tests stability under demand uncertainty, and travel times are fixed across scenarios. &
+None: made before any scenario run. \\
+Hard radius $\to$ tapered radius (weight falling linearly from 20 to 25 minutes) &
+Same time &
+The hard radius created a new edge: for four of eight bases the travel explanation came within about one bisection step of a neighbouring base leaving the radius. &
+None: made before any scenario run. \\
+Utilisation sensitivity 0.55 $\to$ 0.85 &
+After the first allocation run on the tapered model &
+At the 0.55 fleet (144 ambulances) expected coverage was 1.0000, so there are no margins to explain. &
+None: made before any scenario run. \\
+Scenarios 50 $\to$ 30 at weekday peak; 20 at weekend peak &
+30: after the first explanation run on the tapered model. 20: during the full run, after the weekday-peak scenarios, with the change of second period &
+Compute budget: on the tapered model the median solve took 4.8 seconds in parallel (1.7 seconds alone), so the number of scenarios was set to fit within the compute budget. &
+None on the definitions. Fewer scenarios widen the sampling error of every stability measure. \\
+Three-state classification; support instability among non-trivial explanations only; planner-view target (own-scenario view kept as a robustness check) &
+After the first scenario run (weekday peak) &
+The scenario optimum differed from the mean-demand allocation in 63 to 77 per cent of scenarios for three bases, so the explained question changed between scenarios. Zero-change cases entered support instability as an empty support. Weekday-peak results were recomputed from the saved solves. &
+At weekday peak, median support instability was 0.419 under the original definition and is 0.186 among non-trivial explanations, so that condition went from met to not met. Median validity transfer was 0.460 (own-scenario view) and is 0.407 (planner view); the transfer and explainable-share conditions are met under both. \\
+Second main period: weekday night $\to$ weekend peak &
+During the full run, after the weekday-peak scenarios &
+At the fleet rule's fleet, weekday night is saturated in every setting: expected coverage of at least 0.9997, and no base's loss reaches the selection floor. Without marginal bases no explanation can be tested. &
+The conditions are applied to weekend peak instead; they could not be tested at weekday night. \\
+\end{longtable}
+\end{small}
+
+\section{Coverage model versions and the validity--size curve}\label{app:coverage}
+
+Table~\ref{tab:coverage} gives the best explanation of the eight weekday-peak marginal bases under the three model versions discussed in Section~6.2 of the main paper.
+
+\input{tables/tableD_coverage}
+
+\paragraph{Validity--size curve.} The curve in Section~6.5 of the main paper is built as follows. Up to ten single-scenario explanations per base, evenly spaced by norm, are scaled by 1, 1.25, 1.5, 2 and 2.5. Each scaled change is tested on 2025 and on the five scenarios used for its validity transfer. We record when a scaled change exceeds the feature bounds and do not truncate it.
+
+\section{Single-flip check}\label{app:singleflip}
+
+The bisection of Section~4.2 of the main paper assumes that the condition switches from failing to holding only once along a direction. We checked this at nine evenly spaced points on every direction for two bases (11238 and 11207) at mean demand; no direction switched more than once.
+
+\end{document}

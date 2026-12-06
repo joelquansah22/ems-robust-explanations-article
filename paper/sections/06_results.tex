@@ -1,0 +1,95 @@
+%% Section 6. Numbers: outputs/stage6/ (table_allocation_rho0.75.csv, finding_saturation.csv,
+%% mean_demand_settings.csv, table_marginal_bases_mean_demand.csv, table_instability.csv,
+%% scenarios/*/go_no_go.csv, scenarios/*/scenario_counterfactuals.csv, table_robust_vs_single.csv),
+%% outputs/stage4*/counterfactuals_mean_demand.csv, outputs/stage7/ (table_holdout_2025.csv,
+%% allocation_2025_summary.csv, size_control/), outputs/data_checks/summary.csv.
+\section{Results}\label{sec:results}
+
+\subsection{Allocations and saturation}\label{sec:results:saturation}
+
+At weekday peak, the model places 105 ambulances on 17 of the 38 bases, seven of them at the cap of 10 (Figure~\ref{fig:map}). Expected coverage is 0.987. The high-demand ZIP code areas of dispatch area K4 receive many ambulances: 10 at 11212 and 8 at 11207. Their neighbour 11208 receives none. At weekend peak, 94 ambulances occupy 14 bases, six at the cap, and expected coverage is 0.991.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig1_allocation_map}
+\caption{Allocation of ambulances at weekday peak (left; fleet 105) and weekend peak (right; fleet 94) at mean 2023--2024 demand, with utilisation 0.75, threshold 15 minutes and probabilistic coverage with the tapered dispatch radius. Marker area and label give the number of ambulances at a base; grey dots are bases with none.}
+\label{fig:map}
+\end{figure}
+
+Explanations exist only where the fleet is short of what full coverage would need. At weekday night, expected coverage is at least 0.9997 under every setting we ran (Supplementary Table S1). In the main setting the largest loss from forcing one more ambulance onto any base is $3.7 \times 10^{-6}$, against a selection floor of $1.3 \times 10^{-4}$. No base is marginal, so there is nothing to explain. Weekend shoulder is saturated in the same way (coverage 0.9997; largest loss $1.4 \times 10^{-4}$ against a floor of $2.1 \times 10^{-4}$). Both periods combine a fleet sized for their busiest hour with the shortest travel times of the week (multipliers 1.10 and 1.14; Table~\ref{tab:periods}).
+
+Even where margins exist, many marginal bases have no explanation within the bounds. At weekend night the eight marginal bases have none; at weekday shoulder four of eight are explained. At the two peaks, five of eight and four of eight marginal bases are explained at mean demand (Table~\ref{tab:marginal}). The explained bases need demand increases of 41 to 100 per cent, alone or with a rise in the life-threatening share. No marginal base is tied at mean demand. Base 11208 at weekday peak is explained only at the far end of the demand bound.
+
+The margins themselves are small. Forcing one more ambulance onto a marginal base costs between $3.5 \times 10^{-4}$ and $1.0 \times 10^{-3}$ expected covered life-threatening calls per hour, no more than 0.0041 per cent of the objective at either peak. Many allocations are therefore almost equally good. A small change in demand can move the optimum from one of them to another, and with it the change that an explanation needs.
+
+\input{tables/table2_marginal}
+
+\subsection{The coverage model shapes the explanation}\label{sec:results:coverage}
+
+In both model versions that allowed travel time to change, every explanation was a coverage-edge effect (Supplementary Table S5). In two earlier versions of the model, the explanation could also slow travel into the base's ZIP code area by up to 50 per cent. Under binary coverage, the travel feature gave the smallest explanation for all eight marginal bases. For six of them, the change equalled, to within the bisection step, the slowdown that pushes a neighbouring base past the 15-minute threshold. The other two needed less than 1/128 of the travel bound, because a neighbour sat on the threshold. Slowing travel removes the neighbour from the zone's coverage, and only the zone's own base can then cover it. Under probabilistic coverage with a hard 20-minute radius, travel again gave the smallest explanation for all eight bases. For four of them, the change came within about one bisection step of a neighbour leaving the radius.
+
+The rows of Supplementary Table S5 differ in feature set as well as coverage model, and each version selects its own marginal bases. They are therefore not a like-for-like comparison of coverage models. What they establish is narrower: if the explanation may move travel times, it finds the nearest coverage edge, and the explanation then describes the geometry of the coverage sets rather than demand. With the edge smoothed by the taper and demand as the only feature, explanations turn on demand. Four weekday-peak bases are explained by demand alone and one by the joint direction, and three have no explanation within the bounds.
+
+Modelling choices also decide whether explanations exist at all (Supplementary Table S2). With a 20-minute threshold, no marginal base at either peak has a non-trivial explanation: seven have none within the bounds and one qualifies with zero change. With a 12-minute threshold, seven and six of eight do. Weighting demand by all calls leaves no base at weekend peak with an explanation. A tighter fleet does not guarantee explanations either. At utilisation 0.85, five weekday-peak bases are explained but only one weekend-peak base, against four at the main setting. At mean demand, the life-threatening share alone is never the best direction in any setting. Within its bound, it raises a zone's demand weight $d_j = r_j \ell_j$ by at most 30 per cent, against up to 100 per cent for the call rate. Across the planner-view scenarios it is the best direction once, for 11207 at weekday peak.
+
+\subsection{Stability under demand scenarios}\label{sec:results:stability}
+
+At weekday peak, explanations change between scenarios more than the mean-demand result suggests (Table~\ref{tab:stability}). In the planner view, validity transfer has a median of 0.41 across the seven bases with a valid explanation (range 0.07 to 0.52). An explanation computed in one scenario therefore holds in fewer than half of the other scenarios for the typical base. Two bases have an explainable share between 0.2 and 0.8: 11238 (0.50) and 11211 (0.20). For them, whether any explanation exists depends on the scenario. Two of the three pre-set conditions are met.
+
+\input{tables/table4_stability}
+
+The third condition is not met at weekday peak. Median support instability among non-trivial explanations is 0.186 (range 0 to 0.52), below the pre-set 0.2. This condition was set before the analysis, and the data do not meet it. Under our first definition, which counted zero-change cases as an empty support, the median was 0.419 and the condition was met, so the change of definition made this result less favourable to the hypothesis (Supplementary Table S4). Most weekday-peak explanations change demand alone: 87 of the 132 non-trivial explanations in the planner view, against 44 joint changes and one change in the life-threatening share alone. Where an explanation exists, its support is therefore more stable than its validity.
+
+At weekend peak, all three conditions are met. Median support instability is 0.55 (range 0.41 to 0.67) and median validity transfer is 0.19 (range 0.07 to 0.51). Three bases have an explainable share between 0.2 and 0.8: 11228 (0.50), 11211 (0.35) and 11217 (0.40). Weekend explanations split more evenly between demand alone (28 of 65) and the joint direction (37), so their support changes more often. The size of the change varies too: the median coefficient of variation of the norm is 0.32 at weekday peak and 0.44 at weekend peak. Base 11208 at weekday peak, explained at mean demand only at the bound, has a valid explanation in 29 of 30 scenarios, with demand increases of 72 to 98 per cent.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig2_state_shares}
+\caption{State of each marginal base across demand scenarios: a non-trivial change, zero change, or no explanation within the bounds. Planner view (target $\bar x_i + 1$); weekday peak with 30 scenarios and fleet 105 (left), weekend peak with 20 scenarios and fleet 94 (right); threshold 15 minutes.}
+\label{fig:states}
+\end{figure}
+
+Bases move between states as well as between explanations (Figure~\ref{fig:states}). Median state switching is 0.10 at weekday peak and 0.18 at weekend peak, but it reaches 0.48 to 0.53 at five bases. At 11207, 30 per cent of weekday-peak scenarios already give the base its ninth ambulance without any change, and in one scenario it has no explanation. The size of the change also varies within a state (Figure~\ref{fig:norms}). At 11216, the demand increase needed ranges from 8 to 100 per cent across scenarios, around a mean-demand value of 50 per cent. Ties play almost no part: no base is tied in more than 7 per cent of scenarios.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{fig3_norm_distribution}
+\caption{Norms of the non-trivial explanations of three weekday-peak bases across 30 demand scenarios (planner view, fleet 105, threshold 15 minutes). Marker shape gives the best direction (demand alone or joint); the vertical bar marks the explanation at mean demand.}
+\label{fig:norms}
+\end{figure}
+
+Low transfer does not come only from changes in the optimum. For three weekday-peak bases the scenario's own optimum differs from the mean-demand allocation in 63 to 77 per cent of scenarios. Restricted to target scenarios with the same optimum as the source, median validity transfer is still 0.50 at weekday peak and 0.19 at weekend peak. The own-scenario view gives the same median support instability at both peaks (0.186 and 0.55) and a similar median validity transfer (0.46 at weekday peak, 0.19 at weekend peak). The conclusions do not depend on how the target is defined. The support condition does depend on how zero-change cases are counted. If a zero change counts as an empty support, as in our first analysis, median support instability at weekday peak is 0.42 in the own-scenario view (Supplementary Table S4).
+
+\subsection{The 2025 hold-out}\label{sec:results:holdout}
+
+The 2025 allocation is close to the training allocation. At the training fleets, 3 of 105 ambulances move at weekday peak and 2 of 94 at weekend peak. Only one marginal base is affected: 11218 at weekday peak, whose demand fell by 7.0 per cent, loses one of its five ambulances. No marginal base reaches its target on 2025 demand without a change (Table~\ref{tab:holdout}). A planner comparing the two allocations would see almost no difference, yet the explanations behind them differ.
+
+\input{tables/table5_holdout}
+
+Explanations computed on 2023--2024 demand often fail on 2025 demand (Figure~\ref{fig:holdout}). The mean-demand explanation holds for one of the five explained bases at weekday peak and two of four at weekend peak. Among single-scenario explanations, the median share that holds on 2025 is 0.40 at weekday peak (seven bases; range 0 to 0.77) and 0.13 at weekend peak (six bases; range 0 to 0.63). All six robust counterfactual explanations hold on 2025. They are also the largest changes tested, and Section~\ref{sec:results:price} asks how much of their validity their size explains.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.75\textwidth]{fig4_holdout_2025}
+\caption{Validity on 2025 mean demand of explanations computed on 2023--2024 demand, by base: the share of valid single-scenario explanations (circles), the robust counterfactual explanation (diamonds) and the mean-demand explanation (bars), each valid (1) or not (0). Planner target; training fleets 105 (weekday peak, 30 scenarios) and 94 (weekend peak, 20 scenarios); threshold 15 minutes.}
+\label{fig:holdout}
+\end{figure}
+
+Validity on 2025 tends to be higher where the base's own demand rose. Across the 13 base--period pairs with a valid single-scenario explanation, the share valid on 2025 correlates at 0.51 with the ZIP's change in demand. Four base--period pairs with valid single-scenario explanations saw demand fall, by 0.9 to 7.0 per cent. Their shares valid on 2025 are 0, 0, 0 and 0.14. An explanation states how much the base's demand would have to rise; where demand falls, the required rise grows and the computed change falls short. A rise is not enough on its own. At weekend peak, demand at 11216 rose by 6.9 per cent, and none of its three single-scenario explanations holds on 2025.
+
+\subsection{The price of robustness}\label{sec:results:price}
+
+Validity rises with the size of the change (Figure~\ref{fig:price}). We scaled up to ten single-scenario explanations per base by multipliers from 1 to 2.5. Pooled over the six bases with a robust counterfactual explanation, validity on 2025 is 0.55 at the computed size, 0.83 at 1.5 times and 0.95 at twice the size. On the training scenarios it is 0.51, 0.74 and 0.85. Every base reaches 90 per cent validity on 2025 at twice the computed size. On the training scenarios, five of six reach it at 2.5 times, and 11216 at weekday peak stops at 0.82. Most enlarged changes, however, leave the permitted feature bounds: 60 per cent at 1.5 times and 75 per cent at twice the size. Restricted to scaled changes that stay within the bounds, pooled validity on 2025 rises only from 0.55 to 0.58 at 1.5 times. These are the smallest explanations, and few remain at larger multipliers (24 at 1.5 times, 6 at 2.5 times), so this subset does not settle whether size helps within the bounds.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig5_price_of_robustness}
+\caption{Validity of single-scenario explanations scaled by 1 to 2.5, for the six bases with a robust counterfactual explanation: on the five other training scenarios used for validity transfer (left), on 2025 mean demand (centre), and the share of scaled changes beyond the feature bounds (right). Planner target; weekday peak (fleet 105, 30 scenarios) and weekend peak (fleet 94, 20 scenarios); threshold 15 minutes. Each 2025 point rests on 10 checks per base, so it moves in steps of 0.1.}
+\label{fig:price}
+\end{figure}
+
+Robust counterfactual explanations deliver the margin within the bounds. Their norms are 1.3 to 3.1 times the median single-scenario norm, and they hold in 93 to 97 per cent of training scenarios. For all six eligible bases, the direction most often valid, which the robust counterfactual explanation follows, is the joint one, although demand alone is the more common best direction at four of them. It moves the life-threatening share as well as demand, which raises the norm ratio. At 11201, for example, the median single-scenario explanation has norm 0.75. The robust counterfactual explanation asks for 69 per cent more demand and a 21 per cent higher life-threatening share (norm 1.375). Three of the six (11207 at weekday peak; 11209 and 11208 at weekend peak) sit at the far end of both bounds. For them, the 90 per cent target is only just reachable within the permitted changes.
+
+\input{tables/table6_size_control}
+
+The size-matched control indicates that the validity of robust counterfactual explanations comes mainly from their size (Table~\ref{tab:sizecontrol}). We scaled each base's lower-median single-scenario explanation, an actual explanation with the median norm or the next one below it, to the norm of its robust counterfactual explanation. The scaled change is valid in at least as many training scenarios as the robust counterfactual explanation, and all six scaled changes hold on 2025. The control is weaker than it looks. For the two joint-direction bases, 11208 at both peaks, the scaled change coincides with the robust counterfactual explanation, so their agreement carries no evidence. For the other four, the scaled change needs a demand increase of 138 to 200 per cent, beyond the bound of 100 per cent. These changes measure what size buys; they are not admissible explanations. What the search for a robust counterfactual explanation adds is a change of that size inside the bounds.

@@ -1,0 +1,57 @@
+# ---- Data not in the repository (see README, "Getting the data") ----
+# Cleaned call records: 70 MB, over the 50 MB limit we keep for this repository.
+brooklyn_2023_2025_clean_calls.csv
+# Raw downloads from NYC Open Data, in any folder.
+*_raw.csv
+*_raw.json
+data/raw/
+
+# ---- Python environment and caches ----
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.mypy_cache/
+.ruff_cache/
+
+# ---- LaTeX build files (the paper is compiled on Overleaf) ----
+paper/**/*.aux
+paper/**/*.bbl
+paper/**/*.blg
+paper/**/*.fdb_latexmk
+paper/**/*.fls
+paper/**/*.log
+paper/**/*.out
+paper/**/*.toc
+paper/**/*.spl
+paper/**/*.synctex.gz
+paper/main.pdf
+paper/supplement.pdf
+
+# ---- Files holding local paths or personal settings ----
+# Run logs whose tracebacks and "written to" lines print absolute local paths.
+outputs/stage5/run_job1_crashed_timelimit.log
+outputs/stage6/run_report2_job1.log
+outputs/stage6/run_report2_job2.log
+outputs/stage6/run_report_job1.log
+outputs/stage7/run.log
+outputs/stage7/size_control/run.log
+outputs/stage7/size_control/run_figure.log
+# Editor, assistant and OS settings.
+.claude/
+.vscode/
+.idea/
+*.local.json
+.env
+.env.*
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# ---- Private working files (kept locally, never published) ----
+CLAUDE.md
+WRITING.md
+outputs/results_log.md

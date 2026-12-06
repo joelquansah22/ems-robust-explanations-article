@@ -1,0 +1,9 @@
+zipcode,x_star,loss,best_direction,support,delta_rate_per_hour,delta_lt_share,norm,valid_directions,at_bound,at_floor,solves,runtime_s,time_limit_hits,tied
+11238,0,0.0009370373236805563,,none within bounds,,,,,False,False,6,6.539310999913141,0,False
+11207,8,0.0012143434615836668,rate_per_hour,{rate_per_hour},0.265625,0.0,0.265625,"rate_per_hour, joint",False,False,20,18.30638870014809,0,False
+11216,1,0.0012952108627644066,rate_per_hour,{rate_per_hour},0.640625,0.0,0.640625,"rate_per_hour, joint",False,False,24,24.558235600125045,0,False
+11208,0,0.0017665379279918625,,none within bounds,,,,,False,False,6,6.620366599643603,0,False
+11218,4,0.0003362010109384528,,none within bounds,,,,,False,False,6,7.35957229998894,0,False
+11225,0,0.0019832384421505367,,none within bounds,,,,,False,False,6,11.783435499994084,0,False
+11211,0,0.0017488762753998799,,none within bounds,,,,,False,False,6,8.833664400037378,0,False
+11201,0,0.0018399212838176027,rate_per_hour,{rate_per_hour},0.6875,0.0,0.6875,"rate_per_hour, joint",False,False,26,20.297146399971098,0,False

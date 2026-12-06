@@ -1,0 +1,83 @@
+%% Paper: counterfactual explanations of ambulance allocations under uncertain demand.
+%% Target: European Journal of Operational Research (Theory and Methodology, Decision Support).
+%% Layout: A4, single column, 11 pt, 1.5 line spacing, no line numbers,
+%% author-year citations with natbib and the elsarticle-harv style (decision 2026-12-05).
+%% Build: pdflatex, bibtex, pdflatex, pdflatex (Overleaf does this automatically).
+\documentclass[preprint,11pt,a4paper,authoryear]{elsarticle}
+
+\usepackage[british]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{setspace}
+%% EJOR: 1.5 line spacing, i.e. 1.5 x the normal 11 pt baseline (13.6 pt), about 20.4 pt.
+%% setspace's \onehalfspacing gives only 1.5 x the font size (about 16.5 pt at 11 pt), so the stretch is set directly.
+%% elsarticle keeps the title block, abstract and keywords single-spaced; floats and footnotes stay single-spaced.
+\setstretch{1.5}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{threeparttable}
+\usepackage{longtable}
+\usepackage{siunitx}
+\sisetup{group-separator={,},group-minimum-digits=4}
+\usepackage{float}
+\usepackage[hidelinks]{hyperref}
+%% PDF metadata set directly, and \corref ignored in PDF strings: silences hyperref's
+%% "Token not allowed in a PDF string" warnings from the author line.
+\hypersetup{pdftitle={The price of robust explanations: counterfactual explanations of ambulance allocations under uncertain demand},
+            pdfauthor={Author Name}}
+\pdfstringdefDisableCommands{\def\corref#1{}}
+
+\graphicspath{{figures/}}
+
+%% Notation used throughout.
+\newcommand{\Zopt}{Z^{*}}
+\newcommand{\Zcon}{Z^{+}}
+
+\journal{European Journal of Operational Research}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{The price of robust explanations: counterfactual explanations of ambulance allocations under uncertain demand}
+
+%% Single-blind review: author details are included.
+\author[inst1]{Author Name\corref{cor1}}
+\cortext[cor1]{Corresponding author.}
+\affiliation[inst1]{organization={Institution},
+            city={City},
+            country={Country}}
+
+\begin{abstract}
+%% At most 250 words, one paragraph, no abbreviations, formulae or references. Numbers from Section 6.
+Optimisation models recommend how many ambulances to station at each base, but they do not say why one area gains an ambulance and another does not. Counterfactual explanations answer that question with the smallest change in an area's characteristics that would earn it one more ambulance. We test whether such an explanation, computed for one demand estimate, survives ordinary error in that estimate. We explain the bases closest to the allocation margin in a time-dependent expected-coverage model, using 1.33 million emergency calls from Brooklyn, New York, for 2023 to 2025, with 2025 held out. Across demand scenarios, an explanation from one scenario holds in a median of 41 per cent of other scenarios at the weekday peak and 19 per cent at the weekend peak. On 2025 demand, single-scenario explanations hold in a median of 40 and 13 per cent of cases. All three pre-set instability conditions are met at the weekend peak. At the weekday peak one is not: explanations change their features less often than the threshold. Validity rises with the size of the change, from 55 per cent at the computed size to 95 per cent at twice that size on 2025 demand, although most enlarged changes leave the permitted bounds. Robust counterfactual explanations, valid in at least 90 per cent of scenarios, ask for 1.3 to 3.1 times the median change, stay within the bounds and held on 2025 demand in all six cases. Planners should ask for an explanation's margin as well as its direction.
+\end{abstract}
+
+%% Highlights are submitted as a separate file, highlights.txt (decision 2026-12-05).
+
+\begin{keyword}
+OR in health services \sep Counterfactual explanations \sep Explainable optimisation \sep Ambulance location \sep Demand uncertainty
+\end{keyword}
+
+\end{frontmatter}
+
+\input{sections/01_introduction}
+\input{sections/02_literature}
+\input{sections/03_model}
+\input{sections/04_explanations}
+\input{sections/05_data}
+\input{sections/06_results}
+\input{sections/07_discussion}
+\input{sections/08_conclusion}
+
+%% Former Appendices A-D are in supplement.tex, compiled as its own PDF (decision 2026-12-05).
+
+\input{sections/declarations}
+
+\bibliographystyle{elsarticle-harv}
+\bibliography{refs}
+
+\end{document}

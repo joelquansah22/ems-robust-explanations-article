@@ -1,0 +1,72 @@
+%% Section 4. Settings: config.yaml (counterfactual, scenarios, robust_validity, stage6.cuts.c_robust);
+%% outputs/stage4_probabilistic_taper/single_flip_check.csv; outputs/stage5/ (timing).
+\section{Counterfactual explanations and stability measures}\label{sec:explanations}
+
+\subsection{Counterfactual explanation of an allocation}\label{sec:explanations:definition}
+
+A planner looking at an allocation asks why a base did not receive one more ambulance. We answer with a counterfactual explanation. It is the smallest change in the features of the base's own ZIP code area under which one more ambulance at the base becomes optimal, up to numerical tolerance.
+
+Formally, consider base $i$ with allocation $\bar x_i$ at mean demand. Its target is $\bar x_i + 1$. A change $\delta = (\delta_r, \delta_\ell)$ multiplies the call rate of ZIP $i$ by $1 + \delta_r$ and its life-threatening share by $1 + \delta_\ell$, capped at 1; all other zones keep their demand. The busy fraction is recomputed from the changed total demand, and the fleet stays fixed. Let $\Zopt(\delta)$ be the optimal objective of model \eqref{eq:obj}--\eqref{eq:x} after the change, and $\Zcon(\delta)$ the optimal objective with the added constraint $x_i \ge \bar x_i + 1$. We call $\delta$ valid if
+\begin{equation}
+\Zcon(\delta) \ge \alpha\, \Zopt(\delta), \qquad \alpha = 1 - 10^{-6}. \label{eq:valid}
+\end{equation}
+This is the relative definition of \citet{ramirezayerbe2025}: the explained alternative must be near-optimal rather than the unique optimum. We set $\alpha$ at the level of solver tolerance (Section~\ref{sec:explanations:search}), so a valid change makes the extra ambulance optimal in all but name. Changes are non-negative and favour base $i$. They are bounded by $\delta_r \le 1$ and $\delta_\ell \le 0.3$, so demand may at most double and the life-threatening share may rise by at most 30 per cent. The counterfactual explanation is the valid change with the smallest weighted distance
+\begin{equation}
+\lVert \delta \rVert = \frac{\delta_r}{1} + \frac{\delta_\ell}{0.3}, \label{eq:norm}
+\end{equation}
+which measures each feature as a fraction of its bound. The support of an explanation is the set of features it changes.
+
+Travel time is not a feature, since the scenarios vary only demand (Section~\ref{sec:results:coverage}).
+
+\subsection{Search}\label{sec:explanations:search}
+
+We search along three directions in the scaled feature space: demand alone, life-threatening share alone, and both together in equal scaled steps. A step $u \in [0,1]$ along the joint direction sets $\delta_r = u$ and $\delta_\ell = 0.3u$, with norm $2u$. Along each direction we first test the far end, $u = 1$. If condition \eqref{eq:valid} fails there, the direction has no explanation within the bounds. Otherwise six steps of bisection locate the smallest valid step to within 1/64 of the bound, which assumes that the condition switches only once along a direction (checked in Supplementary Section S6). The explanation is the valid direction with the smallest norm. A base with no valid direction has no explanation within the bounds.
+
+All models are solved with HiGHS \citep{huangfu2018} through PuLP \citep{pulp}, with one thread per solve, a relative optimality gap of $10^{-7}$ and a time limit of 30 seconds. The median solve took 1.49 seconds in the scenario runs. No reported result rests on a solve that hit the time limit.
+
+\subsection{Marginal bases}\label{sec:explanations:marginal}
+
+We explain only bases close to gaining an ambulance. The loss $L_i = \Zopt(0) - \Zcon(0)$ measures what forcing one more ambulance onto base $i$ costs at mean demand. The marginal bases of a period are the eight bases with the smallest loss among those with $L_i$ of at least 100 times the solver tolerance ($10^{-7} \Zopt$). The floor excludes bases whose extra ambulance is already optimal within tolerance. Marginal bases are chosen once at mean demand and kept fixed across scenarios. We exclude ZIP 11239, whose isolation and displaced routing point make its explanations uninformative (Section~\ref{sec:data}), and bases already at 10 ambulances.
+
+An explanation is also uninformative if the base's optimum is tied, that is, if the base could hold one ambulance more or fewer at no cost. We re-solve with $x_i$ fixed at $\bar x_i - 1$ and at $\bar x_i + 1$, and we record a tie if either objective lies within solver tolerance of the optimum.
+
+\subsection{Demand scenarios}\label{sec:explanations:scenarios}
+
+A demand scenario is a plausible four-week sample of calls. For each ZIP and each hour of the period, we draw the calls in that hour over four weeks (20 weekdays or 8 weekend days) from a Poisson distribution with the 2023--2024 rate. The scenario's call rate is the mean drawn count per hour. Life-threatening calls are drawn in the same way, and the life-threatening share is the ratio of the two. We use 30 scenarios at weekday peak and, within the compute budget, 20 at weekend peak. The scenarios represent the sampling error of a four-week demand estimate, not a change in the underlying rates; Section~\ref{sec:results:holdout} tests a real change between years.
+
+\subsection{Outcomes and stability measures}\label{sec:explanations:measures}
+
+In each scenario, a marginal base is in one of three states:
+\begin{itemize}
+\item no explanation within the bounds;
+\item zero change, when condition \eqref{eq:valid} already holds without any change;
+\item a non-trivial change, with a direction, a support and a norm.
+\end{itemize}
+A base can move between these states from one scenario to the next, and a measure computed only on non-trivial explanations would miss that movement. We define four stability measures for each marginal base:
+\begin{itemize}
+\item \emph{Explainable share}: the share of scenarios in which the base has a valid explanation (zero change or non-trivial) within the bounds.
+\item \emph{State switching}: the share of scenario pairs in which the base is in different states.
+\item \emph{Support instability}: the share of pairs of non-trivial explanations whose supports differ.
+\item \emph{Validity transfer}: for each scenario with a valid explanation, the share of five other scenarios in which the same change is still valid, averaged over scenarios. The five are drawn at random with a fixed seed.
+\end{itemize}
+We also report the coefficient of variation of the norm across non-trivial explanations.
+
+Before the scenario runs, we fixed three conditions. Any one of them counts as evidence that explanations are unstable:
+\begin{itemize}
+\item a median support instability above 0.2;
+\item a median validity transfer below 0.8;
+\item an explainable share between 0.2 and 0.8, inclusive, for any base.
+\end{itemize}
+Every change to the analysis plan is listed in the supplementary material (Supplementary Table S4), and the three conditions were never changed.
+
+The target of an explanation can be defined in two ways. In the planner view, the target stays at the mean-demand allocation plus one, $\bar x_i + 1$, in every scenario, as a planner reading the published allocation would ask. In the own-scenario view, the target is each scenario's own optimum plus one, $x^*_i(s) + 1$. The planner view is our main view, and the own-scenario view is a robustness check. Ties are always judged against each scenario's own optimum.
+
+\subsection{Robust counterfactual explanation}\label{sec:explanations:robust}
+
+A robust counterfactual explanation is the smallest change along one direction that is valid in at least 90 per cent of scenarios. For each base we use the direction that is most often valid among its non-trivial explanations, with the planner-view target. Bisection proceeds as in Section~\ref{sec:explanations:search} but with four steps (resolution 1/16 of the bound), and each step tests the change in every scenario. Within the compute budget, we compute robust counterfactual explanations only for bases with an explainable share of at least 0.7.
+
+\subsection{Hold-out test and size control}\label{sec:explanations:holdout}
+
+The hold-out test applies changes computed on 2023--2024 demand to the 2025 mean demand of the same period, with the training fleet and the planner-view target. A change is valid on 2025 if condition \eqref{eq:valid} holds there. For each marginal base, we test the mean-demand explanation, every valid single-scenario explanation and, where one exists, the robust counterfactual explanation.
+
+Robust counterfactual explanations are larger than single-scenario ones. To separate the effect of size from the effect of the search, we scale single-scenario explanations and test the scaled change. In the size-matched control, a base's lower-median single-scenario explanation is scaled, in its own direction, to the norm of its robust counterfactual explanation and tested in every scenario and on 2025, and the validity--size curve scales single-scenario explanations by factors up to 2.5 (Supplementary Section S5).

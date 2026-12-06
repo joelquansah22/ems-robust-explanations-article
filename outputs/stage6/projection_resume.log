@@ -1,0 +1,43 @@
+
+== no cuts: 87.0 min ==
+                                         component  minutes
+                                  remaining losses      0.1
+                    mean-demand runs (36 settings)     36.6
+            weekday_night scenarios, own view (30)     21.3
+             planner-view recompute (peak + night)     13.0
+robust (6 bases per period, 6 steps, share >= 0.5)     15.9
+
+== cuts a: 65.6 min ==
+                                         component  minutes
+                                  remaining losses      0.0
+                    mean-demand runs (16 settings)     15.3
+            weekday_night scenarios, own view (30)     21.3
+             planner-view recompute (peak + night)     13.0
+robust (6 bases per period, 6 steps, share >= 0.5)     15.9
+
+== cuts a, b: 65.6 min ==
+                                         component  minutes
+                                  remaining losses      0.0
+                    mean-demand runs (16 settings)     15.3
+            weekday_night scenarios, own view (30)     21.3
+             planner-view recompute (peak + night)     13.0
+robust (6 bases per period, 6 steps, share >= 0.5)     15.9
+
+== cuts a, b, c: 57.2 min ==
+                                         component  minutes
+                                  remaining losses      0.0
+                    mean-demand runs (16 settings)     15.3
+            weekday_night scenarios, own view (30)     21.3
+             planner-view recompute (peak + night)     13.0
+robust (4 bases per period, 4 steps, share >= 0.7)      7.6
+
+== cuts a, b, c, d: 47.0 min ==
+                                         component  minutes
+                                  remaining losses      0.0
+                    mean-demand runs (16 settings)     15.3
+            weekday_night scenarios, own view (20)     14.2
+             planner-view recompute (peak + night)     11.1
+robust (4 bases per period, 4 steps, share >= 0.7)      6.5
+
+Cuts applied: ['a', 'b', 'c', 'd']; final projection 47.0 min (budget 40).
+STOP: still over the budget after all cuts.

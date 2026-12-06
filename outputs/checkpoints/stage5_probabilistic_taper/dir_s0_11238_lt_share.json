@@ -1,0 +1,11 @@
+{
+ "direction": "lt_share",
+ "valid": false,
+ "solves": 2,
+ "solve_times": [
+  1.434512399835512,
+  1.5091299000196159
+ ],
+ "time_limit_hits": 0,
+ "runtime_s": 2.9975866999011487
+}

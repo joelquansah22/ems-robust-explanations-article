@@ -1,0 +1,16 @@
+{
+ "base": "11216",
+ "x_star": 0,
+ "z_opt": 22.62237632884882,
+ "at_max": false,
+ "z_con": 22.622006706583598,
+ "trivial": false,
+ "tied": false,
+ "z_minus": null,
+ "z_plus": 22.622006706583583,
+ "solve_times": [
+  0.30776960006915033,
+  0.40727970004081726
+ ],
+ "time_limit_hits": 0
+}

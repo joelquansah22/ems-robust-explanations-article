@@ -1,0 +1,17 @@
+scenario,zipcode,x_star,x_star_mean,z_opt,tied,trivial,at_max,time_limit_hits,valid,best_direction,support,norm,delta_rate_per_hour,delta_lt_share,valid_directions,at_bound,at_floor,solves,transfer_share,transfer_time_limit_hits
+0,11238,0,0,26.800114672186197,False,False,False,0,False,,none within bounds,,,,,False,False,6,,0
+0,11207,9,8,26.800114672186197,False,False,False,0,True,rate_per_hour,{rate_per_hour},0.953125,0.953125,0.0,"rate_per_hour, joint",False,False,22,1.0,0
+0,11216,1,1,26.800114672186197,False,False,False,0,True,rate_per_hour,{rate_per_hour},0.4375,0.4375,0.0,"rate_per_hour, joint",False,False,24,1.0,0
+0,11208,0,0,26.800114672186197,False,False,False,0,True,rate_per_hour,{rate_per_hour},0.796875,0.796875,0.0,"rate_per_hour, joint",False,False,24,0.0,0
+0,11218,4,5,26.800114672186197,False,False,False,0,True,rate_per_hour,{rate_per_hour},0.796875,0.796875,0.0,"rate_per_hour, joint",False,False,29,0.0,0
+0,11225,0,0,26.800114672186197,False,False,False,0,False,,none within bounds,,,,,False,False,6,,0
+0,11211,0,0,26.800114672186197,False,False,False,0,False,,none within bounds,,,,,False,False,6,,0
+0,11201,0,0,26.800114672186197,False,False,False,0,True,rate_per_hour,{rate_per_hour},0.90625,0.90625,0.0,"rate_per_hour, joint",False,False,24,1.0,0
+1,11238,0,0,27.36116743861646,False,False,False,0,True,joint,"{rate_per_hour, lt_share}",1.5,0.75,0.22499999999999998,joint,False,False,18,0.0,0
+1,11207,7,8,27.36116743861646,False,False,False,0,True,rate_per_hour,{rate_per_hour},0.171875,0.171875,0.0,"rate_per_hour, joint",False,False,22,0.0,0
+1,11216,0,1,27.36116743861646,False,False,False,0,True,rate_per_hour,{rate_per_hour},0.25,0.25,0.0,"rate_per_hour, lt_share, joint",False,False,35,0.0,0
+1,11208,0,0,27.36116743861646,False,False,False,0,True,rate_per_hour,{rate_per_hour},0.984375,0.984375,0.0,"rate_per_hour, joint",False,False,25,1.0,0
+1,11218,4,5,27.36116743861646,False,False,False,0,False,,none within bounds,,,,,False,False,6,,0
+1,11225,0,0,27.36116743861646,False,False,False,0,False,,none within bounds,,,,,False,False,6,,0
+1,11211,0,0,27.36116743861646,False,False,False,0,False,,none within bounds,,,,,False,False,6,,0
+1,11201,0,0,27.36116743861646,False,False,False,0,True,rate_per_hour,{rate_per_hour},0.734375,0.734375,0.0,"rate_per_hour, joint",False,False,23,0.0,0

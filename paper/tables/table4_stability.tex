@@ -1,0 +1,40 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{threeparttable}
+\caption{Stability of counterfactual explanations across demand scenarios, planner view (target $\bar x_i + 1$; 30 scenarios at weekday peak, 20 at weekend peak; fleets 105 and 94; threshold 15 minutes).}
+\label{tab:stability}
+\begin{tabular}{lrrrrrrrrl}
+\toprule
+Base & $\bar x_i$ & Explainable & State & $n$ & Support & CV of & Validity & Tie & Demand change (\%) \\
+ & & share & switching & & instability & norm & transfer & share & median [range] \\
+\midrule
+\multicolumn{10}{l}{\emph{Weekday peak}} \\
+11238 & 0 & 0.50 & 0.52 & 15 & 0.42 & 0.25 & 0.23 & 0.00 & 92 [69, 100] \\
+11207 & 8 & 0.97 & 0.48 & 20 & 0.51 & 0.55 & 0.41 & 0.03 & 59 [0, 98] \\
+11216 & 1 & 1.00 & 0.00 & 30 & 0.19 & 0.59 & 0.44 & 0.03 & 47 [8, 100] \\
+11208 & 0 & 0.97 & 0.07 & 29 & 0.52 & 0.32 & 0.50 & 0.00 & 84 [72, 98] \\
+11218 & 5 & 0.07 & 0.13 & 2 & 0.00 & 0.24 & 0.10 & 0.07 & 79 [66, 92] \\
+11225 & 0 & 0.00 & 0.00 & 0 & -- & -- & -- & 0.00 & -- \\
+11211 & 0 & 0.20 & 0.33 & 6 & 0.00 & 0.08 & 0.07 & 0.00 & 89 [83, 98] \\
+11201 & 0 & 1.00 & 0.00 & 30 & 0.19 & 0.32 & 0.52 & 0.00 & 73 [34, 98] \\
+\emph{Median} & & 0.73 & 0.10 & & 0.186 & 0.32 & 0.407 & 0.00 & \\
+\addlinespace
+\multicolumn{10}{l}{\emph{Weekend peak}} \\
+11228 & 0 & 0.50 & 0.53 & 10 & 0.53 & 0.36 & 0.20 & 0.00 & 77 [45, 98] \\
+11211 & 0 & 0.35 & 0.51 & 6 & 0.60 & 0.51 & 0.14 & 0.00 & 76 [62, 100] \\
+11218 & 0 & 0.00 & 0.00 & 0 & -- & -- & -- & 0.00 & -- \\
+11209 & 0 & 0.95 & 0.10 & 19 & 0.53 & 0.47 & 0.51 & 0.00 & 77 [34, 100] \\
+11208 & 0 & 0.95 & 0.10 & 19 & 0.41 & 0.35 & 0.46 & 0.00 & 81 [38, 100] \\
+11216 & 0 & 0.15 & 0.27 & 3 & 0.67 & 0.41 & 0.07 & 0.00 & 70 [69, 72] \\
+11220 & 0 & 0.00 & 0.00 & 0 & -- & -- & -- & 0.00 & -- \\
+11217 & 0 & 0.40 & 0.51 & 8 & 0.57 & 0.63 & 0.17 & 0.00 & 69 [31, 95] \\
+\emph{Median} & & 0.38 & 0.18 & & 0.552 & 0.44 & 0.188 & 0.00 & \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item $n$: number of scenarios with a non-trivial explanation. Support instability and CV of norm use non-trivial explanations only; validity transfer uses all valid explanations. Medians are over bases with a defined value. Pre-set conditions: median support instability above 0.2, median validity transfer below 0.8, or an explainable share between 0.2 and 0.8, inclusive, for any base.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

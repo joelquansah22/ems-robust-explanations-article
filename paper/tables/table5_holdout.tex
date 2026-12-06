@@ -1,0 +1,38 @@
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{threeparttable}
+\caption{Validity of explanations computed on 2023--2024 demand when applied to 2025 mean demand (planner target, training fleets 105 and 94, threshold 15 minutes).}
+\label{tab:holdout}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Base & 2025 & $\bar x_i$ & $x_i^{2025}$ & Mean-demand & Single-scenario & Share valid & Robust \\
+ & change (\%) & & & valid & valid in training & on 2025 & valid \\
+\midrule
+\multicolumn{8}{l}{\emph{Weekday peak}} \\
+11238 & +2.0 & 0 & 0 & no & 15/30 & 0.40 & -- \\
+11207 & +4.7 & 8 & 8 & no & 29/30 & 0.31 & yes \\
+11216 & +6.9 & 1 & 1 & yes & 30/30 & 0.77 & yes \\
+11208 & +2.2 & 0 & 0 & no & 29/30 & 0.52 & yes \\
+11218 & -7.0 & 5 & 4 & -- & 2/30 & 0.00 & -- \\
+11225 & +1.1 & 0 & 0 & -- & 0/30 & -- & -- \\
+11211 & -2.1 & 0 & 0 & -- & 6/30 & 0.00 & -- \\
+11201 & +12.5 & 0 & 0 & no & 30/30 & 0.40 & yes \\
+\addlinespace
+\multicolumn{8}{l}{\emph{Weekend peak}} \\
+11228 & -0.9 & 0 & 0 & no & 10/20 & 0.00 & -- \\
+11211 & -2.1 & 0 & 0 & -- & 7/20 & 0.14 & -- \\
+11218 & -7.0 & 0 & 0 & -- & 0/20 & -- & -- \\
+11209 & +2.4 & 0 & 0 & yes & 19/20 & 0.63 & yes \\
+11208 & +2.2 & 0 & 0 & yes & 19/20 & 0.37 & yes \\
+11216 & +6.9 & 0 & 0 & -- & 3/20 & 0.00 & -- \\
+11220 & -2.7 & 0 & 0 & -- & 0/20 & -- & -- \\
+11217 & +0.1 & 0 & 0 & no & 8/20 & 0.12 & -- \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item 2025 change: ZIP call total in 2025 against the 2023--2024 annual mean. $x_i^{2025}$: allocation at 2025 mean demand. No base reaches its target on 2025 demand without a change. --: no explanation of that kind exists.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

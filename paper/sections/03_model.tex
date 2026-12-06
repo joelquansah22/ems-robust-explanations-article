@@ -1,0 +1,61 @@
+%% Section 3. Numbers: outputs/stage6/table_periods.csv, data/processed/fleet_by_period.csv,
+%% outputs/stage2/calibration_table.csv, outputs/stage3_probabilistic_taper/summary.csv,
+%% outputs/stage3_probabilistic_taper/ and outputs/stage4_probabilistic_taper/ (radius, taper, sigma diagnostic).
+\section{Problem setting and model}\label{sec:model}
+
+We model a tactical decision: how many ambulances an emergency medical service should station at each base in each period of a typical week. The model simplifies the framework of \citet{grot2024}. It keeps time-dependent periods and a busy fraction per period. It leaves out Grot's flexible sites and relocations between periods, which he found added little where call patterns change slowly.
+
+\subsection{Bases, demand and time periods}\label{sec:model:periods}
+
+The study area consists of 38 ZIP code areas, described in Section~\ref{sec:data}. The internal point of each area is both a candidate base and a demand point. The set of bases $I$ and the set of demand zones $J$ therefore coincide. A base holds between 0 and 10 ambulances. All calls from a ZIP code area are placed at its internal point.
+
+Demand changes within the day, so a single allocation for all hours would serve the peak and the night trough poorly. Following \citet{grot2024}, we solve one model for each period of similar demand. Periods come from Ward hierarchical clustering of the 24 hourly mean call counts in 2024, done separately for weekdays and weekends. The features are the standardised call count and the hour of day, coded as a sine and cosine so that 23:00 and 00:00 are neighbours. Each day type has three periods, and every period is one unbroken block of hours on the 24-hour clock. Table~\ref{tab:periods} lists them. The two busiest are weekday peak (09:00--16:00), with a mean of 64.9 calls per hour across Brooklyn, and weekend peak (16:00--23:00), with 58.3.
+
+For period $t$, let $r_j$ be the mean hourly call rate of ZIP $j$. Let $\ell_j$ be the share of its calls that are life-threatening (final severity level 1 to 3). Both are estimated from 2023--2024 calls in the hours of period $t$. The demand weight is the expected number of life-threatening calls per hour, $d_j = r_j \ell_j$. Weighting by all calls ($d_j = r_j$) is a sensitivity case. We keep $r_j$ and $\ell_j$ separate because they are the two features that the counterfactual explanations in Section~\ref{sec:explanations} change.
+
+\subsection{Allocation model}\label{sec:model:mexclp}
+
+Within a period, we use the maximum expected covering location model of \citet{daskin1983}. Each ambulance is busy with probability $q_t$, independently of the others, so a zone within reach of $k$ ambulances is served by at least one free ambulance with probability $1 - q_t^k$. The $k$-th ambulance adds $(1-q_t)q_t^{k-1}$ to this probability. Let $x_i$ be the number of ambulances at base $i$, and let $y_{jk}$ indicate that zone $j$ is reached by at least $k$ ambulances. The model for period $t$ is
+\begin{align}
+\max \quad & \sum_{j \in J} d_j \sum_{k=1}^{K} (1-q_t)\,q_t^{k-1}\, y_{jk} \label{eq:obj}\\
+\text{s.t.} \quad & \sum_{k=1}^{K} y_{jk} \le \sum_{i \in I} c_{ij}\, x_i && j \in J, \label{eq:cover}\\
+& \sum_{i \in I} x_i = P_t, \label{eq:fleet}\\
+& x_i \in \{0, 1, \dots, 10\} && i \in I. \label{eq:x}
+\end{align}
+Here $c_{ij}$ is the coverage that one ambulance at base $i$ provides to zone $j$, defined in Section~\ref{sec:model:coverage}, and $P_t$ is the fleet. The cap $K$ on the number of levels starts at 12. It is raised in steps of 4 until it no longer binds; the final value is 24 at weekday peak. The optimal objective, divided by total demand $\sum_j d_j$, is the expected coverage: the expected share of life-threatening calls that a free ambulance can reach within the threshold.
+
+\subsection{Coverage}\label{sec:model:coverage}
+
+We use two coverage models. Under binary coverage, $c_{ij} = 1$ if the response time $\tau_{ij}$ from base $i$ to zone $j$ is at most the threshold $T$, and $c_{ij} = 0$ otherwise; the $y_{jk}$ are binary. The main threshold is $T = 15$ minutes, with 12 and 20 minutes as sensitivity cases.
+
+Binary coverage treats a base 14.9 minutes away as certain to arrive in time and one 15.1 minutes away as useless. Observed travel times vary widely around their median (Section~\ref{sec:model:travel}). Under probabilistic coverage, we therefore treat the response time from $i$ to $j$ as lognormal with median $\tau_{ij}$ and log-standard deviation $\sigma_t$. One ambulance at $i$ then reaches $j$ in time with probability
+\begin{equation}
+p_{ij} = \Phi\!\left(\frac{\ln T - \ln \tau_{ij}}{\sigma_t}\right),
+\end{equation}
+where $\Phi$ is the standard normal distribution function \citep[compare][]{ingolfsson2008}. We set $\sigma_t = \ln(m^{75}_t / m^{50}_t)/0.6745$ from the observed median $m^{50}_t$ and 75th percentile $m^{75}_t$ of travel time in period $t$. The values range from 0.52 to 0.71 (Table~\ref{tab:periods}). As a check, the 90th percentile implied by $\sigma_t$ lies within $-9$ to $+1$ per cent of the observed one in every period.
+
+In the probabilistic model, $c_{ij} = p_{ij} w_{ij}$, where $w_{ij}$ is the dispatch-radius weight defined below. The $y_{jk}$ are continuous in $[0,1]$ and the $x_i$ remain integer. The weights $(1-q_t)q_t^{k-1}$ fall with $k$, so an optimal solution fills the levels in order. The objective is then the piecewise-linear interpolation of the expected-coverage curve at a fractional number of ambulances in range. This is the expected-coverage approximation to probabilistic coverage \citep{gagocarro2025}. It adds the coverage probabilities of different bases as if they were expected ambulances, which overstates coverage where many distant bases each contribute a little.
+
+The dispatch radius limits that overstatement. With $\sigma_t = 0.66$, the lognormal tail is long: without a radius, every base--zone pair at weekday peak had $p_{ij}$ of at least 0.028. In that case, 48 per cent of the expected ambulances in range of a zone came from bases more than 20 minutes away, and expected coverage saturated at 0.9994. In practice, bases more than 20 minutes away are not dispatched. We therefore set $w_{ij} = 1$ for $\tau_{ij} \le 20$ minutes, $w_{ij} = (25 - \tau_{ij})/5$ for $20 < \tau_{ij} < 25$, and $w_{ij} = 0$ beyond 25 minutes. The linear taper lets a base leave a zone's coverage gradually rather than at a hard edge. At weekday peak, 319 of the 1,444 base--zone pairs lie within 20 minutes and 276 lie in the taper. Section~\ref{sec:results:coverage} returns to the taper and its effect on explanations.
+
+\subsection{Fleet size and busy fraction}\label{sec:model:fleet}
+
+We size the fleet for period $t$ from its busiest hour, whose mean call rate is $\lambda^{\max}_t$. Let $m_t$ be the mean observed travel time of calls in the period, and $s = 60$ minutes the mean time an ambulance spends on a call after arriving. At a target utilisation $\rho$, the fleet is
+\begin{equation}
+P_t = \left\lceil \frac{\lambda^{\max}_t \,(m_t + s)}{60\,\rho} \right\rceil .
+\end{equation}
+The main setting is $\rho = 0.75$, which gives 105 ambulances at weekday peak and 94 at weekend peak. The values $\rho = 0.65$ and $\rho = 0.85$ are sensitivity cases. The busy fraction is the mean workload over the fleet, $q_t = \bar\lambda_t (m_t + s) / (60 P_t)$, where $\bar\lambda_t$ is the period's mean call rate. At the main setting, $q_t$ is 0.727 at weekday peak and 0.723 at weekend peak. A cap of 0.95 on $q_t$ never binds.
+
+\subsection{Travel times and calibration}\label{sec:model:travel}
+
+Road travel times come from the OSRM routing engine \citep{luxen2011} on OpenStreetMap data. They assume a car in free-flowing traffic, so on their own they understate ambulance travel times. We model the median response time as
+\begin{equation}
+\tau_{ij} = a + b_t\, o_{ij} + \delta .
+\end{equation}
+Here $o_{ij}$ is the OSRM time, $a$ is an offset in minutes shared by all periods, and $b_t$ is a multiplier for period $t$. A fixed dispatch delay of $\delta = 0.5$ minutes is added. The offset absorbs delays that do not grow with distance; the multiplier scales the road time.
+
+We calibrate $a$ and $b_t$ with a trace-driven replay of the 37,982 calls of October 2024. Calls arrive in their recorded order at their ZIP's internal point. The nearest idle ambulance is sent; a call waits in a first-come, first-served queue if none is idle. An ambulance is busy for its travel time plus $s$ and then returns to its base. In each period, the fleet is sized at $\rho = 0.65$ and allocated to bases in proportion to that period's demand. The calibration was done before the main setting moved to $\rho = 0.75$ and was not repeated. The seven parameters are fitted by least squares on the relative errors between the simulated and observed median and 75th percentile of travel time in each period (12 targets). The fit stops when no parameter moves by more than 0.01. The replay has no random element, so the same parameters always give the same result.
+
+The fitted offset is $a = 5.06$ minutes, and $b_t$ ranges from 1.10 at weekday night to 1.66 at weekday peak. No parameter sits on its bound ($a \in [0, 6]$, $b_t \in [1, 3]$). Simulated medians are within 4.7 per cent of the observed ones and simulated 75th percentiles within 2.7 per cent, in every period. No simulated call waits more than 2 minutes for an ambulance. The simulated 90th percentile, which was not a target, falls 7 to 27 per cent short of the observed one. The model therefore overstates coverage for the slowest calls; Section~\ref{sec:discussion} returns to this limitation.
+
+\input{tables/table1_periods}

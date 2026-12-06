@@ -1,0 +1,481 @@
+view,scenario,zipcode,x_star_s,x_bar,state,tied,valid,best_direction,support,norm,valid_directions,delta_rate_per_hour,delta_lt_share,at_bound,at_floor,time_limit_hits,transfer_share,transfer_same_alloc,transfer_time_limit_hits
+own,0,11238,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,0,11207,9,8,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.953125,"rate_per_hour, joint",0.953125,0.0,False,False,0,0.8,[false],0
+own,0,11216,1,1,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.4375,"rate_per_hour, joint",0.4375,0.0,False,False,0,0.4,"[false, true, false]",0
+own,0,11208,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.796875,"rate_per_hour, joint",0.796875,0.0,False,False,0,0.2,"[false, false, false, true, false]",0
+own,0,11218,4,5,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.796875,"rate_per_hour, joint",0.796875,0.0,False,False,0,0.4,[false],0
+own,0,11225,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,0,11211,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,0,11201,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.90625,"rate_per_hour, joint",0.90625,0.0,False,False,0,1.0,"[true, true, true, true, true]",0
+own,1,11238,0,0,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",1.5,joint,0.75,0.22499999999999998,False,False,0,0.2,"[false, false, true, false, false]",0
+own,1,11207,7,8,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.171875,"rate_per_hour, joint",0.171875,0.0,False,False,0,0.0,"[false, false]",0
+own,1,11216,0,1,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.25,"rate_per_hour, lt_share, joint",0.25,0.0,False,False,0,0.2,"[false, false, false, true]",0
+own,1,11208,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.984375,"rate_per_hour, joint",0.984375,0.0,False,False,0,0.6,"[true, false, true, true, false]",0
+own,1,11218,4,5,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,1,11225,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,1,11211,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,1,11201,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.734375,"rate_per_hour, joint",0.734375,0.0,False,False,0,0.6,"[true, false, false, true, true]",0
+own,2,11238,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,2,11207,6,8,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.1875,"rate_per_hour, lt_share, joint",0.1875,0.0,False,False,0,0.4,[],0
+own,2,11216,0,1,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",1.46875,joint,0.734375,0.2203125,False,False,0,1.0,"[true, true, true]",0
+own,2,11208,0,0,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",1.625,joint,0.8125,0.24375,False,False,0,1.0,"[true, true, true, true, true]",0
+own,2,11218,3,5,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.5625,"rate_per_hour, joint",0.5625,0.0,False,False,0,0.4,[true],0
+own,2,11225,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,2,11211,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,2,11201,0,0,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",1.5625,joint,0.78125,0.234375,False,False,0,1.0,"[true, true, true, true, true]",0
+own,3,11238,0,0,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",1.90625,joint,0.953125,0.2859375,False,False,0,0.4,"[false, false, true, false, true]",0
+own,3,11207,7,8,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.609375,"rate_per_hour, joint",0.609375,0.0,False,False,0,0.4,[true],0
+own,3,11216,0,1,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.3125,"rate_per_hour, lt_share, joint",0.3125,0.0,False,False,0,0.4,"[true, false, true, false]",0
+own,3,11208,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.96875,"rate_per_hour, joint",0.96875,0.0,False,False,0,0.4,"[true, false, true, false, false]",0
+own,3,11218,3,5,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,3,11225,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,3,11211,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,3,11201,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.671875,"rate_per_hour, joint",0.671875,0.0,False,False,0,0.6,"[true, true, false, true, false]",0
+own,4,11238,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,4,11207,5,8,zero_change,False,True,zero change,{},0.0,zero change,0.0,0.0,False,False,0,0.2,[],0
+own,4,11216,0,1,zero_change,True,True,zero change,{},0.0,zero change,0.0,0.0,False,False,0,0.0,"[false, false, false, false]",0
+own,4,11208,0,0,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",1.90625,joint,0.953125,0.2859375,False,False,0,1.0,"[true, true, true, true, true]",0
+own,4,11218,2,5,zero_change,True,True,zero change,{},0.0,zero change,0.0,0.0,False,False,0,0.2,[],0
+own,4,11225,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,4,11211,0,0,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",1.96875,joint,0.984375,0.2953125,False,False,0,0.2,"[false, true, false, false, false]",0
+own,4,11201,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.390625,"rate_per_hour, joint",0.390625,0.0,False,False,0,0.2,"[false, false, false, false, true]",0
+own,5,11238,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,5,11207,8,8,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.484375,"rate_per_hour, joint",0.484375,0.0,False,False,0,0.6,[],0
+own,5,11216,1,1,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.421875,"rate_per_hour, joint",0.421875,0.0,False,False,0,0.8,"[true, true]",0
+own,5,11208,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.90625,"rate_per_hour, joint",0.90625,0.0,False,False,0,0.4,"[true, false, true, false, false]",0
+own,5,11218,5,5,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,5,11225,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,5,11211,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,5,11201,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.828125,"rate_per_hour, joint",0.828125,0.0,False,False,0,0.8,"[false, true, true, true, true]",0
+own,6,11238,0,0,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",1.84375,joint,0.921875,0.2765625,False,False,0,0.6,"[false, true, false, true, true]",0
+own,6,11207,8,8,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.421875,"rate_per_hour, joint",0.421875,0.0,False,False,0,0.4,[false],0
+own,6,11216,1,1,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.421875,"rate_per_hour, joint",0.421875,0.0,False,False,0,0.6,[false],0
+own,6,11208,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.875,"rate_per_hour, joint",0.875,0.0,False,False,0,0.4,"[false, false, true, true, false]",0
+own,6,11218,4,5,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,6,11225,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,6,11211,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,6,11201,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.5625,"rate_per_hour, joint",0.5625,0.0,False,False,0,0.2,"[false, false, false, true, false]",0
+own,7,11238,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.9375,"rate_per_hour, joint",0.9375,0.0,False,False,0,0.0,"[false, false, false, false, false]",0
+own,7,11207,4,8,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.09375,"rate_per_hour, lt_share, joint",0.09375,0.0,False,False,0,0.2,[],0
+own,7,11216,0,1,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.609375,"rate_per_hour, joint",0.609375,0.0,False,False,0,1.0,"[true, true, true]",0
+own,7,11208,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,7,11218,2,5,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.46875,"rate_per_hour, joint",0.46875,0.0,False,False,0,0.2,[true],0
+own,7,11225,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,7,11211,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,7,11201,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.46875,"rate_per_hour, joint",0.46875,0.0,False,False,0,0.0,"[false, false, false, false, false]",0
+own,8,11238,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,8,11207,9,8,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,8,11216,0,1,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.1875,"rate_per_hour, lt_share, joint",0.1875,0.0,False,False,0,0.2,"[false, true]",0
+own,8,11208,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.90625,"rate_per_hour, joint",0.90625,0.0,False,False,0,0.4,"[false, true, true, false, false]",0
+own,8,11218,5,5,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,8,11225,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,8,11211,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,8,11201,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.8125,"rate_per_hour, joint",0.8125,0.0,False,False,0,0.8,"[false, true, true, true, true]",0
+own,9,11238,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,9,11207,8,8,zero_change,False,True,zero change,{},0.0,zero change,0.0,0.0,False,False,0,0.0,[false],0
+own,9,11216,0,1,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.078125,"rate_per_hour, lt_share, joint",0.078125,0.0,False,False,0,0.0,"[false, false, false, false]",0
+own,9,11208,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.84375,"rate_per_hour, joint",0.84375,0.0,False,False,0,0.4,"[false, false, true, true, false]",0
+own,9,11218,3,5,zero_change,False,True,zero change,{},0.0,zero change,0.0,0.0,False,False,0,0.4,[false],0
+own,9,11225,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,9,11211,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,9,11201,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.875,"rate_per_hour, joint",0.875,0.0,False,False,0,0.8,"[true, true, true, false, true]",0
+own,10,11238,0,0,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",1.96875,joint,0.984375,0.2953125,False,False,0,0.8,"[true, true, false, true, true]",0
+own,10,11207,6,8,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.046875,"rate_per_hour, lt_share, joint",0.046875,0.0,False,False,0,0.0,[],0
+own,10,11216,0,1,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.265625,"rate_per_hour, lt_share, joint",0.265625,0.0,False,False,0,0.2,"[false, true]",0
+own,10,11208,0,0,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",1.53125,joint,0.765625,0.2296875,False,False,0,0.8,"[true, true, true, true, false]",0
+own,10,11218,3,5,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.375,"rate_per_hour, joint",0.375,0.0,False,False,0,0.2,"[false, true]",0
+own,10,11225,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,10,11211,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,10,11201,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.84375,"rate_per_hour, joint",0.84375,0.0,False,False,0,0.6,"[true, false, false, true, true]",0
+own,11,11238,0,0,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",1.8125,joint,0.90625,0.271875,False,False,0,0.0,"[false, false, false, false, false]",0
+own,11,11207,8,8,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.984375,"rate_per_hour, joint",0.984375,0.0,False,False,0,0.8,[],0
+own,11,11216,0,1,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.359375,"rate_per_hour, joint",0.359375,0.0,False,False,0,0.8,"[true, true, true, true]",0
+own,11,11208,0,0,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",1.5,joint,0.75,0.22499999999999998,False,False,0,0.4,"[false, false, true, false, true]",0
+own,11,11218,3,5,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,11,11225,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,11,11211,0,0,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",1.6875,joint,0.84375,0.253125,False,False,0,0.2,"[false, false, true, false, false]",0
+own,11,11201,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.671875,"rate_per_hour, joint",0.671875,0.0,False,False,0,0.4,"[false, true, false, true, false]",0
+own,12,11238,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,12,11207,7,8,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.53125,"rate_per_hour, joint",0.53125,0.0,False,False,0,0.6,[],0
+own,12,11216,1,1,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.5625,"rate_per_hour, joint",0.5625,0.0,False,False,0,1.0,[true],0
+own,12,11208,0,0,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",1.59375,joint,0.796875,0.23906249999999998,False,False,0,0.4,"[false, false, true, true, false]",0
+own,12,11218,2,5,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,12,11225,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,12,11211,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,12,11201,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.546875,"rate_per_hour, joint",0.546875,0.0,False,False,0,0.2,"[false, false, false, true, false]",0
+own,13,11238,0,0,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",1.5625,joint,0.78125,0.234375,False,False,0,0.4,"[false, false, true, true, false]",0
+own,13,11207,6,8,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.328125,"rate_per_hour, joint",0.328125,0.0,False,False,0,0.6,[true],0
+own,13,11216,0,1,zero_change,False,True,zero change,{},0.0,zero change,0.0,0.0,False,False,0,0.0,"[false, false, false, false, false]",0
+own,13,11208,0,0,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",1.75,joint,0.875,0.2625,False,False,0,0.6,"[false, true, true, false, true]",0
+own,13,11218,2,5,zero_change,False,True,zero change,{},0.0,zero change,0.0,0.0,False,False,0,0.0,[],0
+own,13,11225,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,13,11211,0,0,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",1.65625,joint,0.828125,0.24843749999999998,False,False,0,0.0,"[false, false, false, false, false]",0
+own,13,11201,0,0,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",1.03125,joint,0.515625,0.1546875,False,False,0,0.0,"[false, false, false, false, false]",0
+own,14,11238,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,14,11207,8,8,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",1.8125,joint,0.90625,0.271875,False,False,0,1.0,[true],0
+own,14,11216,0,1,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.375,"rate_per_hour, joint",0.375,0.0,False,False,0,0.4,"[true, true]",0
+own,14,11208,0,0,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",1.71875,joint,0.859375,0.2578125,False,False,0,0.6,"[false, false, true, true, true]",0
+own,14,11218,4,5,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,14,11225,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,14,11211,0,0,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",1.9375,joint,0.96875,0.29062499999999997,False,False,0,0.0,"[false, false, false, false, false]",0
+own,14,11201,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.71875,"rate_per_hour, joint",0.71875,0.0,False,False,0,0.2,"[false, false, false, false, true]",0
+own,15,11238,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.984375,"rate_per_hour, joint",0.984375,0.0,False,False,0,0.0,"[false, false, false, false, false]",0
+own,15,11207,7,8,zero_change,True,True,zero change,{},0.0,zero change,0.0,0.0,False,False,0,0.2,"[false, false]",0
+own,15,11216,0,1,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.078125,"rate_per_hour, lt_share, joint",0.078125,0.0,False,False,0,0.0,"[false, false, false]",0
+own,15,11208,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.828125,"rate_per_hour, joint",0.828125,0.0,False,False,0,0.2,"[false, false, true, false, false]",0
+own,15,11218,2,5,zero_change,False,True,zero change,{},0.0,zero change,0.0,0.0,False,False,0,0.2,[],0
+own,15,11225,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,15,11211,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,15,11201,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.6875,"rate_per_hour, joint",0.6875,0.0,False,False,0,0.2,"[false, false, true, false, false]",0
+own,16,11238,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},1.0,rate_per_hour,1.0,0.0,True,False,0,0.0,"[false, false, false, false, false]",0
+own,16,11207,5,8,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.015625,"rate_per_hour, lt_share, joint",0.015625,0.0,False,True,0,0.2,[],0
+own,16,11216,0,1,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.125,"rate_per_hour, lt_share, joint",0.125,0.0,False,False,0,0.6,"[true, true, false, true]",0
+own,16,11208,0,0,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",1.625,joint,0.8125,0.24375,False,False,0,1.0,"[true, true, true, true, true]",0
+own,16,11218,2,5,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.03125,"rate_per_hour, lt_share, joint",0.03125,0.0,False,False,0,0.4,[],0
+own,16,11225,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,16,11211,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,16,11201,0,0,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",1.15625,joint,0.578125,0.1734375,False,False,0,0.8,"[true, true, true, true, false]",0
+own,17,11238,0,0,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",1.375,joint,0.6875,0.20625,False,False,0,0.0,"[false, false, false, false, false]",0
+own,17,11207,8,8,zero_change,False,True,zero change,{},0.0,zero change,0.0,0.0,False,False,0,0.0,[false],0
+own,17,11216,1,1,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.453125,"rate_per_hour, joint",0.453125,0.0,False,False,0,0.6,[false],0
+own,17,11208,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.75,"rate_per_hour, joint",0.75,0.0,False,False,0,0.0,"[false, false, false, false, false]",0
+own,17,11218,4,5,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.921875,"rate_per_hour, joint",0.921875,0.0,False,False,0,0.6,[true],0
+own,17,11225,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,17,11211,0,0,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",1.875,joint,0.9375,0.28125,False,False,0,0.0,"[false, false, false, false, false]",0
+own,17,11201,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.890625,"rate_per_hour, joint",0.890625,0.0,False,False,0,0.8,"[false, true, true, true, true]",0
+own,18,11238,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},1.0,"rate_per_hour, joint",1.0,0.0,True,False,0,0.0,"[false, false, false, false, false]",0
+own,18,11207,9,8,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.890625,"rate_per_hour, joint",0.890625,0.0,False,False,0,0.8,[false],0
+own,18,11216,1,1,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.46875,"rate_per_hour, joint",0.46875,0.0,False,False,0,0.8,"[true, true, true]",0
+own,18,11208,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.71875,"rate_per_hour, joint",0.71875,0.0,False,False,0,0.0,"[false, false, false, false, false]",0
+own,18,11218,4,5,zero_change,True,True,zero change,{},0.0,zero change,0.0,0.0,False,False,0,0.2,[],0
+own,18,11225,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,18,11211,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,18,11201,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.984375,"rate_per_hour, joint",0.984375,0.0,False,False,0,1.0,"[true, true, true, true, true]",0
+own,19,11238,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,19,11207,9,8,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",1.8125,joint,0.90625,0.271875,False,False,0,1.0,[],0
+own,19,11216,1,1,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.140625,"rate_per_hour, lt_share, joint",0.140625,0.0,False,False,0,0.2,"[false, false, false]",0
+own,19,11208,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.84375,"rate_per_hour, joint",0.84375,0.0,False,False,0,0.2,"[true, false, false, false, false]",0
+own,19,11218,5,5,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,19,11225,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,19,11211,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,19,11201,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.4375,"rate_per_hour, joint",0.4375,0.0,False,False,0,0.0,"[false, false, false, false, false]",0
+own,20,11238,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,20,11207,9,8,nontrivial,False,True,rate_per_hour,{rate_per_hour},1.0,"rate_per_hour, joint",1.0,0.0,True,False,0,0.8,"[true, false]",0
+own,20,11216,1,1,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.46875,"rate_per_hour, joint",0.46875,0.0,False,False,0,1.0,[true],0
+own,20,11208,0,0,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",1.5,joint,0.75,0.22499999999999998,False,False,0,0.8,"[true, true, true, false, true]",0
+own,20,11218,5,5,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,20,11225,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,20,11211,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,20,11201,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.34375,"rate_per_hour, joint",0.34375,0.0,False,False,0,0.0,"[false, false, false, false, false]",0
+own,21,11238,0,0,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",1.53125,joint,0.765625,0.2296875,False,False,0,0.2,"[true, false, false, false, false]",0
+own,21,11207,9,8,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,21,11216,0,1,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.421875,"rate_per_hour, joint",0.421875,0.0,False,False,0,0.6,"[true, true, true, false]",0
+own,21,11208,0,0,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",1.5625,joint,0.78125,0.234375,False,False,0,0.4,"[false, true, false, false, true]",0
+own,21,11218,5,5,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,21,11225,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,21,11211,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,21,11201,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.59375,"rate_per_hour, joint",0.59375,0.0,False,False,0,0.2,"[false, false, false, true, false]",0
+own,22,11238,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,22,11207,9,8,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,22,11216,1,1,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",0.5625,"rate_per_hour, joint",0.28125,0.08437499999999999,False,False,0,0.8,[false],0
+own,22,11208,0,0,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",1.84375,joint,0.921875,0.2765625,False,False,0,1.0,"[true, true, true, true, true]",0
+own,22,11218,5,5,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,22,11225,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,22,11211,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,22,11201,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.796875,"rate_per_hour, joint",0.796875,0.0,False,False,0,0.6,"[true, false, true, true, false]",0
+own,23,11238,0,0,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",1.625,joint,0.8125,0.24375,False,False,0,0.2,"[false, false, true, false, false]",0
+own,23,11207,8,8,nontrivial,False,True,lt_share,{lt_share},0.40625,"rate_per_hour, lt_share, joint",0.0,0.121875,False,False,0,0.6,[true],0
+own,23,11216,0,1,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.15625,"rate_per_hour, lt_share, joint",0.15625,0.0,False,False,0,0.4,"[false, true, false, true]",0
+own,23,11208,0,0,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",1.4375,joint,0.71875,0.21562499999999998,False,False,0,0.2,"[false, false, false, true, false]",0
+own,23,11218,5,5,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,23,11225,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,23,11211,0,0,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",1.65625,joint,0.828125,0.24843749999999998,False,False,0,0.0,"[false, false, false, false, false]",0
+own,23,11201,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.765625,"rate_per_hour, joint",0.765625,0.0,False,False,0,0.4,"[false, false, true, false, true]",0
+own,24,11238,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,24,11207,7,8,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.40625,"rate_per_hour, joint",0.40625,0.0,False,False,0,1.0,[true],0
+own,24,11216,0,1,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.5,"rate_per_hour, joint",0.5,0.0,False,False,0,0.6,"[false, false, true]",0
+own,24,11208,0,0,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",1.625,joint,0.8125,0.24375,False,False,0,0.6,"[true, false, true, true, false]",0
+own,24,11218,1,5,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.140625,"rate_per_hour, joint",0.140625,0.0,False,False,0,0.0,[],0
+own,24,11225,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,24,11211,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,24,11201,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.8125,"rate_per_hour, joint",0.8125,0.0,False,False,0,1.0,"[true, true, true, true, true]",0
+own,25,11238,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,25,11207,7,8,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.359375,"rate_per_hour, joint",0.359375,0.0,False,False,0,0.8,[],0
+own,25,11216,1,1,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.40625,"rate_per_hour, joint",0.40625,0.0,False,False,0,0.2,"[false, false, false]",0
+own,25,11208,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.953125,"rate_per_hour, joint",0.953125,0.0,False,False,0,0.4,"[true, true, false, false, false]",0
+own,25,11218,3,5,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,25,11225,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,25,11211,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,25,11201,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.765625,"rate_per_hour, joint",0.765625,0.0,False,False,0,0.8,"[false, true, true, true, true]",0
+own,26,11238,0,0,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",1.90625,joint,0.953125,0.2859375,False,False,0,0.6,"[false, true, true, false, true]",0
+own,26,11207,6,8,nontrivial,False,True,lt_share,{lt_share},0.09375,"rate_per_hour, lt_share, joint",0.0,0.028124999999999997,False,False,0,0.6,[],0
+own,26,11216,0,1,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.296875,"rate_per_hour, lt_share, joint",0.296875,0.0,False,False,0,0.2,"[false, false]",0
+own,26,11208,0,0,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",1.75,joint,0.875,0.2625,False,False,0,0.6,"[true, false, true, true, false]",0
+own,26,11218,1,5,zero_change,False,True,zero change,{},0.0,zero change,0.0,0.0,False,False,0,0.0,[],0
+own,26,11225,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,26,11211,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,26,11201,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.578125,"rate_per_hour, joint",0.578125,0.0,False,False,0,0.2,"[false, false, false, true, false]",0
+own,27,11238,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,27,11207,7,8,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",0.125,"rate_per_hour, lt_share, joint",0.0625,0.01875,False,False,0,0.2,[false],0
+own,27,11216,1,1,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.375,"rate_per_hour, joint",0.375,0.0,False,False,0,0.6,[false],0
+own,27,11208,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.984375,"rate_per_hour, joint",0.984375,0.0,False,False,0,0.2,"[false, false, false, false, true]",0
+own,27,11218,5,5,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,27,11225,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,27,11211,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,27,11201,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.875,"rate_per_hour, joint",0.875,0.0,False,False,0,1.0,"[true, true, true, true, true]",0
+own,28,11238,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,28,11207,5,8,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.109375,"rate_per_hour, lt_share, joint",0.109375,0.0,False,False,0,0.4,[true],0
+own,28,11216,0,1,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.140625,"rate_per_hour, lt_share, joint",0.140625,0.0,False,False,0,0.0,"[false, false, false]",0
+own,28,11208,0,0,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",1.84375,joint,0.921875,0.2765625,False,False,0,0.8,"[false, true, true, true, true]",0
+own,28,11218,2,5,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.03125,"rate_per_hour, joint",0.03125,0.0,False,False,0,0.2,[false],0
+own,28,11225,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,28,11211,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,28,11201,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.734375,"rate_per_hour, joint",0.734375,0.0,False,False,0,0.6,"[true, true, false, false, true]",0
+own,29,11238,0,0,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",1.78125,joint,0.890625,0.26718749999999997,False,False,0,0.0,"[false, false, false, false, false]",0
+own,29,11207,7,8,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.078125,"rate_per_hour, lt_share, joint",0.078125,0.0,False,False,0,0.2,[],0
+own,29,11216,0,1,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.140625,"rate_per_hour, lt_share, joint",0.140625,0.0,False,False,0,0.2,"[false, true, false]",0
+own,29,11208,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.96875,"rate_per_hour, joint",0.96875,0.0,False,False,0,0.6,"[true, true, false, false, true]",0
+own,29,11218,4,5,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.65625,"rate_per_hour, joint",0.65625,0.0,False,False,0,0.6,[false],0
+own,29,11225,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,29,11211,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+own,29,11201,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.6875,"rate_per_hour, joint",0.6875,0.0,False,False,0,0.6,"[false, false, true, true, true]",0
+planner,0,11238,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,0,11207,9,8,zero_change,False,True,zero change,{},0.0,zero change,0.0,0.0,False,False,0,0.4,[true],0
+planner,0,11216,1,1,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.4375,"rate_per_hour, joint",0.4375,0.0,False,False,0,0.2,"[false, true, false]",0
+planner,0,11208,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.796875,"rate_per_hour, joint",0.796875,0.0,False,False,0,0.2,"[false, false, false, true, false]",0
+planner,0,11218,4,5,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,0,11225,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,0,11211,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,0,11201,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.90625,"rate_per_hour, joint",0.90625,0.0,False,False,0,1.0,"[true, true, true, true, true]",0
+planner,1,11238,0,0,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",1.5,joint,0.75,0.22499999999999998,False,False,0,0.2,"[false, false, true, false, false]",0
+planner,1,11207,7,8,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.65625,"rate_per_hour, joint",0.65625,0.0,False,False,0,0.6,"[true, false]",0
+planner,1,11216,0,1,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.75,"rate_per_hour, joint",0.75,0.0,False,False,0,0.8,"[false, true, true, true]",0
+planner,1,11208,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.984375,"rate_per_hour, joint",0.984375,0.0,False,False,0,0.6,"[true, false, true, true, false]",0
+planner,1,11218,4,5,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,1,11225,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,1,11211,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,1,11201,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.734375,"rate_per_hour, joint",0.734375,0.0,False,False,0,0.6,"[true, false, false, true, true]",0
+planner,2,11238,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,2,11207,6,8,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",1.75,joint,0.875,0.2625,False,False,0,0.6,[],0
+planner,2,11216,0,1,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",1.46875,joint,0.734375,0.2203125,False,False,0,1.0,"[true, true, true]",0
+planner,2,11208,0,0,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",1.625,joint,0.8125,0.24375,False,False,0,1.0,"[true, true, true, true, true]",0
+planner,2,11218,3,5,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,2,11225,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,2,11211,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,2,11201,0,0,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",1.5625,joint,0.78125,0.234375,False,False,0,1.0,"[true, true, true, true, true]",0
+planner,3,11238,0,0,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",1.90625,joint,0.953125,0.2859375,False,False,0,0.4,"[false, false, true, false, true]",0
+planner,3,11207,7,8,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.625,"rate_per_hour, joint",0.625,0.0,False,False,0,0.4,[false],0
+planner,3,11216,0,1,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.546875,"rate_per_hour, joint",0.546875,0.0,False,False,0,0.2,"[false, false, false, false]",0
+planner,3,11208,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.96875,"rate_per_hour, joint",0.96875,0.0,False,False,0,0.4,"[true, false, true, false, false]",0
+planner,3,11218,3,5,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,3,11225,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,3,11211,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,3,11201,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.671875,"rate_per_hour, joint",0.671875,0.0,False,False,0,0.6,"[true, true, false, true, false]",0
+planner,4,11238,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,4,11207,5,8,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",0.4375,joint,0.21875,0.065625,False,False,0,0.2,[],0
+planner,4,11216,0,1,nontrivial,True,True,rate_per_hour,{rate_per_hour},0.484375,"rate_per_hour, joint",0.484375,0.0,False,False,0,0.4,"[false, false, true, true]",0
+planner,4,11208,0,0,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",1.90625,joint,0.953125,0.2859375,False,False,0,1.0,"[true, true, true, true, true]",0
+planner,4,11218,2,5,none,True,False,,none within bounds,,,,,False,False,0,,[],0
+planner,4,11225,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,4,11211,0,0,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",1.96875,joint,0.984375,0.2953125,False,False,0,0.2,"[false, true, false, false, false]",0
+planner,4,11201,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.390625,"rate_per_hour, joint",0.390625,0.0,False,False,0,0.2,"[false, false, false, false, true]",0
+planner,5,11238,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,5,11207,8,8,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.484375,"rate_per_hour, joint",0.484375,0.0,False,False,0,0.2,[],0
+planner,5,11216,1,1,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.421875,"rate_per_hour, joint",0.421875,0.0,False,False,0,0.6,"[true, true]",0
+planner,5,11208,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.90625,"rate_per_hour, joint",0.90625,0.0,False,False,0,0.4,"[true, false, true, false, false]",0
+planner,5,11218,5,5,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,5,11225,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,5,11211,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,5,11201,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.828125,"rate_per_hour, joint",0.828125,0.0,False,False,0,0.8,"[false, true, true, true, true]",0
+planner,6,11238,0,0,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",1.84375,joint,0.921875,0.2765625,False,False,0,0.6,"[false, true, false, true, true]",0
+planner,6,11207,8,8,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.421875,"rate_per_hour, joint",0.421875,0.0,False,False,0,0.2,[false],0
+planner,6,11216,1,1,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.421875,"rate_per_hour, joint",0.421875,0.0,False,False,0,0.0,[false],0
+planner,6,11208,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.875,"rate_per_hour, joint",0.875,0.0,False,False,0,0.4,"[false, false, true, true, false]",0
+planner,6,11218,4,5,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,6,11225,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,6,11211,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,6,11201,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.5625,"rate_per_hour, joint",0.5625,0.0,False,False,0,0.2,"[false, false, false, true, false]",0
+planner,7,11238,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.9375,"rate_per_hour, joint",0.9375,0.0,False,False,0,0.0,"[false, false, false, false, false]",0
+planner,7,11207,4,8,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,7,11216,0,1,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",1.78125,joint,0.890625,0.26718749999999997,False,False,0,1.0,"[true, true, true]",0
+planner,7,11208,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,7,11218,2,5,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,7,11225,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,7,11211,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,7,11201,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.46875,"rate_per_hour, joint",0.46875,0.0,False,False,0,0.0,"[false, false, false, false, false]",0
+planner,8,11238,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,8,11207,9,8,zero_change,False,True,zero change,{},0.0,zero change,0.0,0.0,False,False,0,0.2,[true],0
+planner,8,11216,0,1,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.4375,"rate_per_hour, joint",0.4375,0.0,False,False,0,0.2,"[false, true]",0
+planner,8,11208,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.90625,"rate_per_hour, joint",0.90625,0.0,False,False,0,0.4,"[false, true, true, false, false]",0
+planner,8,11218,5,5,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,8,11225,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,8,11211,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,8,11201,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.8125,"rate_per_hour, joint",0.8125,0.0,False,False,0,0.8,"[false, true, true, true, true]",0
+planner,9,11238,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,9,11207,8,8,zero_change,False,True,zero change,{},0.0,zero change,0.0,0.0,False,False,0,0.4,[false],0
+planner,9,11216,0,1,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.703125,"rate_per_hour, joint",0.703125,0.0,False,False,0,0.4,"[false, true, false, false]",0
+planner,9,11208,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.84375,"rate_per_hour, joint",0.84375,0.0,False,False,0,0.4,"[false, false, true, true, false]",0
+planner,9,11218,3,5,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,9,11225,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,9,11211,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,9,11201,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.875,"rate_per_hour, joint",0.875,0.0,False,False,0,0.8,"[true, true, true, false, true]",0
+planner,10,11238,0,0,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",1.96875,joint,0.984375,0.2953125,False,False,0,0.8,"[true, true, false, true, true]",0
+planner,10,11207,6,8,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.5,"rate_per_hour, joint",0.5,0.0,False,False,0,0.0,[],0
+planner,10,11216,0,1,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.265625,"rate_per_hour, joint",0.265625,0.0,False,False,0,0.0,"[false, false]",0
+planner,10,11208,0,0,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",1.53125,joint,0.765625,0.2296875,False,False,0,0.8,"[true, true, true, true, false]",0
+planner,10,11218,3,5,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,10,11225,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,10,11211,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,10,11201,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.84375,"rate_per_hour, joint",0.84375,0.0,False,False,0,0.6,"[true, false, false, true, true]",0
+planner,11,11238,0,0,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",1.8125,joint,0.90625,0.271875,False,False,0,0.0,"[false, false, false, false, false]",0
+planner,11,11207,8,8,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.984375,"rate_per_hour, joint",0.984375,0.0,False,False,0,1.0,[],0
+planner,11,11216,0,1,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.609375,"rate_per_hour, joint",0.609375,0.0,False,False,0,0.8,"[true, true, false, true]",0
+planner,11,11208,0,0,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",1.5,joint,0.75,0.22499999999999998,False,False,0,0.4,"[false, false, true, false, true]",0
+planner,11,11218,3,5,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,11,11225,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,11,11211,0,0,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",1.6875,joint,0.84375,0.253125,False,False,0,0.2,"[false, false, true, false, false]",0
+planner,11,11201,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.671875,"rate_per_hour, joint",0.671875,0.0,False,False,0,0.4,"[false, true, false, true, false]",0
+planner,12,11238,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,12,11207,7,8,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.8125,"rate_per_hour, joint",0.8125,0.0,False,False,0,0.4,[],0
+planner,12,11216,1,1,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.5625,"rate_per_hour, joint",0.5625,0.0,False,False,0,0.6,[true],0
+planner,12,11208,0,0,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",1.59375,joint,0.796875,0.23906249999999998,False,False,0,0.4,"[false, false, true, true, false]",0
+planner,12,11218,2,5,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,12,11225,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,12,11211,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,12,11201,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.546875,"rate_per_hour, joint",0.546875,0.0,False,False,0,0.2,"[false, false, false, true, false]",0
+planner,13,11238,0,0,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",1.5625,joint,0.78125,0.234375,False,False,0,0.4,"[false, false, true, true, false]",0
+planner,13,11207,6,8,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",1.75,joint,0.875,0.2625,False,False,0,0.6,[true],0
+planner,13,11216,0,1,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.46875,"rate_per_hour, joint",0.46875,0.0,False,False,0,0.4,"[true, false, false, true, false]",0
+planner,13,11208,0,0,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",1.75,joint,0.875,0.2625,False,False,0,0.6,"[false, true, true, false, true]",0
+planner,13,11218,2,5,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,13,11225,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,13,11211,0,0,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",1.65625,joint,0.828125,0.24843749999999998,False,False,0,0.0,"[false, false, false, false, false]",0
+planner,13,11201,0,0,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",1.03125,joint,0.515625,0.1546875,False,False,0,0.0,"[false, false, false, false, false]",0
+planner,14,11238,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,14,11207,8,8,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",1.8125,joint,0.90625,0.271875,False,False,0,0.8,[true],0
+planner,14,11216,0,1,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.875,"rate_per_hour, joint",0.875,0.0,False,False,0,1.0,"[true, true]",0
+planner,14,11208,0,0,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",1.71875,joint,0.859375,0.2578125,False,False,0,0.6,"[false, false, true, true, true]",0
+planner,14,11218,4,5,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,14,11225,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,14,11211,0,0,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",1.9375,joint,0.96875,0.29062499999999997,False,False,0,0.0,"[false, false, false, false, false]",0
+planner,14,11201,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.71875,"rate_per_hour, joint",0.71875,0.0,False,False,0,0.2,"[false, false, false, false, true]",0
+planner,15,11238,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.984375,"rate_per_hour, joint",0.984375,0.0,False,False,0,0.0,"[false, false, false, false, false]",0
+planner,15,11207,7,8,nontrivial,True,True,rate_per_hour,{rate_per_hour},0.546875,"rate_per_hour, joint",0.546875,0.0,False,False,0,0.6,"[false, false]",0
+planner,15,11216,0,1,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.078125,"rate_per_hour, lt_share, joint",0.078125,0.0,False,False,0,0.0,"[false, false, false]",0
+planner,15,11208,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.828125,"rate_per_hour, joint",0.828125,0.0,False,False,0,0.2,"[false, false, true, false, false]",0
+planner,15,11218,2,5,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,15,11225,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,15,11211,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,15,11201,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.6875,"rate_per_hour, joint",0.6875,0.0,False,False,0,0.2,"[false, false, true, false, false]",0
+planner,16,11238,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},1.0,rate_per_hour,1.0,0.0,True,False,0,0.0,"[false, false, false, false, false]",0
+planner,16,11207,5,8,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",0.90625,joint,0.453125,0.1359375,False,False,0,0.8,[],0
+planner,16,11216,0,1,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.90625,"rate_per_hour, joint",0.90625,0.0,False,False,0,1.0,"[true, true, true, true]",0
+planner,16,11208,0,0,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",1.625,joint,0.8125,0.24375,False,False,0,1.0,"[true, true, true, true, true]",0
+planner,16,11218,2,5,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,16,11225,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,16,11211,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,16,11201,0,0,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",1.15625,joint,0.578125,0.1734375,False,False,0,0.8,"[true, true, true, true, false]",0
+planner,17,11238,0,0,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",1.375,joint,0.6875,0.20625,False,False,0,0.0,"[false, false, false, false, false]",0
+planner,17,11207,8,8,zero_change,False,True,zero change,{},0.0,zero change,0.0,0.0,False,False,0,0.4,[false],0
+planner,17,11216,1,1,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.453125,"rate_per_hour, joint",0.453125,0.0,False,False,0,0.0,[false],0
+planner,17,11208,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.75,"rate_per_hour, joint",0.75,0.0,False,False,0,0.0,"[false, false, false, false, false]",0
+planner,17,11218,4,5,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.921875,"rate_per_hour, joint",0.921875,0.0,False,False,0,0.2,[true],0
+planner,17,11225,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,17,11211,0,0,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",1.875,joint,0.9375,0.28125,False,False,0,0.0,"[false, false, false, false, false]",0
+planner,17,11201,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.890625,"rate_per_hour, joint",0.890625,0.0,False,False,0,0.8,"[false, true, true, true, true]",0
+planner,18,11238,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},1.0,"rate_per_hour, joint",1.0,0.0,True,False,0,0.0,"[false, false, false, false, false]",0
+planner,18,11207,9,8,zero_change,False,True,zero change,{},0.0,zero change,0.0,0.0,False,False,0,0.2,[true],0
+planner,18,11216,1,1,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.46875,"rate_per_hour, joint",0.46875,0.0,False,False,0,0.8,"[true, true, true]",0
+planner,18,11208,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.71875,"rate_per_hour, joint",0.71875,0.0,False,False,0,0.0,"[false, false, false, false, false]",0
+planner,18,11218,4,5,none,True,False,,none within bounds,,,,,False,False,0,,[],0
+planner,18,11225,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,18,11211,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,18,11201,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.984375,"rate_per_hour, joint",0.984375,0.0,False,False,0,1.0,"[true, true, true, true, true]",0
+planner,19,11238,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,19,11207,9,8,zero_change,False,True,zero change,{},0.0,zero change,0.0,0.0,False,False,0,0.0,[],0
+planner,19,11216,1,1,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.140625,"rate_per_hour, lt_share, joint",0.140625,0.0,False,False,0,0.0,"[false, false, false]",0
+planner,19,11208,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.84375,"rate_per_hour, joint",0.84375,0.0,False,False,0,0.2,"[true, false, false, false, false]",0
+planner,19,11218,5,5,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,19,11225,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,19,11211,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,19,11201,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.4375,"rate_per_hour, joint",0.4375,0.0,False,False,0,0.0,"[false, false, false, false, false]",0
+planner,20,11238,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,20,11207,9,8,zero_change,False,True,zero change,{},0.0,zero change,0.0,0.0,False,False,0,0.6,"[true, true]",0
+planner,20,11216,1,1,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.46875,"rate_per_hour, joint",0.46875,0.0,False,False,0,0.6,[true],0
+planner,20,11208,0,0,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",1.5,joint,0.75,0.22499999999999998,False,False,0,0.8,"[true, true, true, false, true]",0
+planner,20,11218,5,5,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,20,11225,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,20,11211,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,20,11201,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.34375,"rate_per_hour, joint",0.34375,0.0,False,False,0,0.0,"[false, false, false, false, false]",0
+planner,21,11238,0,0,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",1.53125,joint,0.765625,0.2296875,False,False,0,0.2,"[true, false, false, false, false]",0
+planner,21,11207,9,8,zero_change,False,True,zero change,{},0.0,zero change,0.0,0.0,False,False,0,0.0,[],0
+planner,21,11216,0,1,nontrivial,False,True,rate_per_hour,{rate_per_hour},1.0,"rate_per_hour, joint",1.0,0.0,True,False,0,1.0,"[true, true, true, true]",0
+planner,21,11208,0,0,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",1.5625,joint,0.78125,0.234375,False,False,0,0.4,"[false, true, false, false, true]",0
+planner,21,11218,5,5,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,21,11225,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,21,11211,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,21,11201,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.59375,"rate_per_hour, joint",0.59375,0.0,False,False,0,0.2,"[false, false, false, true, false]",0
+planner,22,11238,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,22,11207,9,8,zero_change,False,True,zero change,{},0.0,zero change,0.0,0.0,False,False,0,0.4,"[true, true]",0
+planner,22,11216,1,1,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",0.5625,"rate_per_hour, joint",0.28125,0.08437499999999999,False,False,0,0.2,[false],0
+planner,22,11208,0,0,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",1.84375,joint,0.921875,0.2765625,False,False,0,1.0,"[true, true, true, true, true]",0
+planner,22,11218,5,5,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,22,11225,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,22,11211,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,22,11201,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.796875,"rate_per_hour, joint",0.796875,0.0,False,False,0,0.6,"[true, false, true, true, false]",0
+planner,23,11238,0,0,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",1.625,joint,0.8125,0.24375,False,False,0,0.2,"[false, false, true, false, false]",0
+planner,23,11207,8,8,nontrivial,False,True,lt_share,{lt_share},0.40625,"rate_per_hour, lt_share, joint",0.0,0.121875,False,False,0,0.4,[true],0
+planner,23,11216,0,1,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.421875,"rate_per_hour, joint",0.421875,0.0,False,False,0,0.2,"[false, false, true, false]",0
+planner,23,11208,0,0,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",1.4375,joint,0.71875,0.21562499999999998,False,False,0,0.2,"[false, false, false, true, false]",0
+planner,23,11218,5,5,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,23,11225,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,23,11211,0,0,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",1.65625,joint,0.828125,0.24843749999999998,False,False,0,0.0,"[false, false, false, false, false]",0
+planner,23,11201,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.765625,"rate_per_hour, joint",0.765625,0.0,False,False,0,0.4,"[false, false, true, false, true]",0
+planner,24,11238,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,24,11207,7,8,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.796875,"rate_per_hour, joint",0.796875,0.0,False,False,0,0.4,[true],0
+planner,24,11216,0,1,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.859375,"rate_per_hour, joint",0.859375,0.0,False,False,0,0.6,"[false, false, true]",0
+planner,24,11208,0,0,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",1.625,joint,0.8125,0.24375,False,False,0,0.6,"[true, false, true, true, false]",0
+planner,24,11218,1,5,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,24,11225,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,24,11211,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,24,11201,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.8125,"rate_per_hour, joint",0.8125,0.0,False,False,0,1.0,"[true, true, true, true, true]",0
+planner,25,11238,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,25,11207,7,8,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.875,"rate_per_hour, joint",0.875,0.0,False,False,0,0.6,[],0
+planner,25,11216,1,1,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.40625,"rate_per_hour, joint",0.40625,0.0,False,False,0,0.0,"[false, false, false]",0
+planner,25,11208,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.953125,"rate_per_hour, joint",0.953125,0.0,False,False,0,0.4,"[true, true, false, false, false]",0
+planner,25,11218,3,5,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,25,11225,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,25,11211,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,25,11201,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.765625,"rate_per_hour, joint",0.765625,0.0,False,False,0,0.8,"[false, true, true, true, true]",0
+planner,26,11238,0,0,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",1.90625,joint,0.953125,0.2859375,False,False,0,0.6,"[false, true, true, false, true]",0
+planner,26,11207,6,8,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.625,"rate_per_hour, joint",0.625,0.0,False,False,0,0.6,[],0
+planner,26,11216,0,1,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.578125,"rate_per_hour, joint",0.578125,0.0,False,False,0,0.6,"[false, false]",0
+planner,26,11208,0,0,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",1.75,joint,0.875,0.2625,False,False,0,0.6,"[true, false, true, true, false]",0
+planner,26,11218,1,5,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,26,11225,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,26,11211,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,26,11201,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.578125,"rate_per_hour, joint",0.578125,0.0,False,False,0,0.2,"[false, false, false, true, false]",0
+planner,27,11238,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,27,11207,7,8,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.53125,"rate_per_hour, joint",0.53125,0.0,False,False,0,0.2,[false],0
+planner,27,11216,1,1,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.375,"rate_per_hour, joint",0.375,0.0,False,False,0,0.0,[false],0
+planner,27,11208,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.984375,"rate_per_hour, joint",0.984375,0.0,False,False,0,0.2,"[false, false, false, false, true]",0
+planner,27,11218,5,5,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,27,11225,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,27,11211,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,27,11201,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.875,"rate_per_hour, joint",0.875,0.0,False,False,0,1.0,"[true, true, true, true, true]",0
+planner,28,11238,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,28,11207,5,8,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",0.84375,joint,0.421875,0.1265625,False,False,0,0.2,[true],0
+planner,28,11216,0,1,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.296875,"rate_per_hour, joint",0.296875,0.0,False,False,0,0.0,"[false, false, false]",0
+planner,28,11208,0,0,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",1.84375,joint,0.921875,0.2765625,False,False,0,0.8,"[false, true, true, true, true]",0
+planner,28,11218,2,5,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,28,11225,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,28,11211,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,28,11201,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.734375,"rate_per_hour, joint",0.734375,0.0,False,False,0,0.6,"[true, true, false, false, true]",0
+planner,29,11238,0,0,nontrivial,False,True,joint,"{rate_per_hour, lt_share}",1.78125,joint,0.890625,0.26718749999999997,False,False,0,0.0,"[false, false, false, false, false]",0
+planner,29,11207,7,8,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.46875,"rate_per_hour, joint",0.46875,0.0,False,False,0,0.4,[],0
+planner,29,11216,0,1,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.65625,"rate_per_hour, joint",0.65625,0.0,False,False,0,0.6,"[false, true, false]",0
+planner,29,11208,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.96875,"rate_per_hour, joint",0.96875,0.0,False,False,0,0.6,"[true, true, false, false, true]",0
+planner,29,11218,4,5,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.65625,"rate_per_hour, joint",0.65625,0.0,False,False,0,0.0,[false],0
+planner,29,11225,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,29,11211,0,0,none,False,False,,none within bounds,,,,,False,False,0,,[],0
+planner,29,11201,0,0,nontrivial,False,True,rate_per_hour,{rate_per_hour},0.6875,"rate_per_hour, joint",0.6875,0.0,False,False,0,0.6,"[false, false, true, true, true]",0

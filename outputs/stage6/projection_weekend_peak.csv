@@ -1,0 +1,9 @@
+component,solves,minutes
+variant rho0.65 (0 losses + searches),151.2,0.9691512135799948
+variant rho0.85 (0 losses + searches),151.2,0.5381524286969601
+variant thr12 (0 losses + searches),151.2,0.39543110469135556
+variant thr20 (2 losses + searches),153.2,0.720580195581235
+variant allcalls (8 losses + searches),159.2,0.1262873152109173
+"scenarios, own view (20)",3736.6666666666665,19.204807851480844
+planner-view extra (20),1030.8333333333333,5.298025716387556
+"robust (about 4 bases, 4 steps)",600.0,3.083733642521456
